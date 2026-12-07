@@ -1,0 +1,1395 @@
+{
+ "format": "long",
+ "title": "Why Humans Follow the Crowd",
+ "youtube_title": "Why Humans Follow the Crowd: What Asch Really Found",
+ "angle": "Read from the original 70-page report, a 2021 replication and a 2024 review, the Asch experiment is not proof that people are sheep: most answers held firm, people differed enormously, and the pull worked on what people said out loud rather than on what they saw.",
+ "description_intro": "Solomon Asch's line experiment is one of the most retold studies in psychology, and one of the most misremembered. We went back to the original 1956 report, a 2021 replication with 210 people in Bern, and a 2024 systematic review of conformity research, to answer one question: why would anyone call a line the wrong length when they can see it isn't?",
+ "tags": [
+  "Asch conformity experiment",
+  "conformity",
+  "social psychology",
+  "psychology documentary",
+  "peer pressure",
+  "replication",
+  "behavioral science",
+  "Solomon Asch"
+ ],
+ "hashtags": [
+  "#psychology",
+  "#conformity",
+  "#socialpsychology"
+ ],
+ "corrections_note": "What this video corrects: Asch numbered the lines 1, 2 and 3 (not A, B, C); his 123 participants came from three institutions and none from Swarthmore; 'three in four conformed' means at least once, while about two in three answers held firm; and the 2024 paper is a systematic review, not a meta-analysis.",
+ "music_seed": 23,
+ "chapters": [
+  {
+   "title": "",
+   "scenes": [
+    {
+     "narration": "Look at the line on the left. Now find its match. One, two, or three?",
+     "claims": [
+      "A02"
+     ],
+     "visual": {
+      "type": "lines",
+      "standard": 3,
+      "options": [
+       3.75,
+       4.25,
+       3
+      ],
+      "correct": 2,
+      "source": ""
+     }
+    },
+    {
+     "narration": "Simple. Until the people around you start answering. Out loud, one after another. And every one of them names the same wrong line.",
+     "claims": [
+      "A01",
+      "A02"
+     ],
+     "shots": [
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 0,
+       "caption": "Answers go *round the table*."
+      },
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 6,
+       "step": 0.35,
+       "delay": 0.1,
+       "at": "out",
+       "caption": "One after another."
+      }
+     ]
+    },
+    {
+     "narration": "Now it's your turn. What do you say?",
+     "claims": [
+      "A03"
+     ],
+     "visual": {
+      "type": "room",
+      "n": 8,
+      "subject": 6,
+      "answer": "1",
+      "upto": 7,
+      "step": 0.0,
+      "delay": 0.0,
+      "showQuestion": true,
+      "caption": "Your turn."
+     }
+    },
+    {
+     "narration": "Why would anyone call a line the wrong length, when they can see it isn't?",
+     "no_claim": "the episode's question",
+     "visual": {
+      "type": "question",
+      "text": "Why would anyone call a line the *wrong length*?"
+     }
+    },
+    {
+     "narration": "You've probably heard the answer. Most people are sheep. Three in four people conformed. That's the version that gets retold.",
+     "claims": [
+      "A12"
+     ],
+     "visual": {
+      "type": "myth",
+      "mythHead": "The retelling",
+      "myth": "Most people are sheep.",
+      "paper": "",
+      "paperAt": 99
+     }
+    },
+    {
+     "narration": "But the full story is in three places. The original report from 1956. A replication run in 2021. And a review of two decades of research since. Together, they tell a stranger story.",
+     "claims": [
+      "P01",
+      "F02",
+      "P02",
+      "R01"
+     ],
+     "computed": {
+      "2004": "the review covers research since 2004 (R01)"
+     },
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The full story",
+        "is in *three places*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ]
+      },
+      {
+       "type": "timeline",
+       "items": [
+        {
+         "year": "1956",
+         "text": "Asch's report"
+        },
+        {
+         "year": "2021",
+         "text": "Replication in Bern"
+        },
+        {
+         "year": "2024",
+         "text": "Review of research since 2004"
+        }
+       ],
+       "at": "original",
+       "delays": [
+        0.3,
+        3.4,
+        6.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The room",
+   "scenes": [
+    {
+     "narration": "In the 1950s, the psychologist Solomon Asch gathered small groups of men in a classroom, for what looked like a simple test of eyesight.",
+     "claims": [
+      "F01",
+      "A02"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 0,
+       "highlight": false,
+       "caption": "A *simple* test of vision, or so it seemed.",
+       "at": "gathered"
+      }
+     ]
+    },
+    {
+     "narration": "He published the full results in 1956. They're based on 123 men, all white male college students between 17 and 25, from three different institutions.",
+     "claims": [
+      "P01",
+      "A06",
+      "A07"
+     ],
+     "shots": [
+      {
+       "type": "paper",
+       "source_id": "asch1956",
+       "tag": "The original report",
+       "rows": [
+        "*123* participants"
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "White male college students,",
+        "aged *17* to *25*,",
+        "from three institutions."
+       ],
+       "delays": [
+        0,
+        0.7,
+        1.4
+       ],
+       "at": "all"
+      }
+     ]
+    },
+    {
+     "narration": "Not, as is often said, his own students at Swarthmore. The report says none of them came from there.",
+     "claims": [
+      "A07"
+     ],
+     "visual": {
+      "type": "myth",
+      "mythHead": "Often retold",
+      "myth": "They were Asch's own Swarthmore students.",
+      "paper": "None of them came from *Swarthmore*.",
+      "paperAt": 2.4
+     }
+    },
+    {
+     "narration": "Each group had seven to nine people. All but one had met Asch beforehand, and knew exactly what to say.",
+     "claims": [
+      "A01",
+      "A02"
+     ],
+     "shots": [
+      {
+       "type": "room",
+       "n": 9,
+       "subject": 7,
+       "answer": "",
+       "upto": 0,
+       "highlight": false,
+       "caption": "Seven to nine people."
+      },
+      {
+       "type": "room",
+       "n": 9,
+       "subject": 7,
+       "answer": "",
+       "upto": 0,
+       "caption": "All but *one* were in on it.",
+       "at": "all"
+      }
+     ]
+    },
+    {
+     "narration": "The one who hadn't usually sat next to last. So he heard almost everyone answer before he had to speak.",
+     "claims": [
+      "A03"
+     ],
+     "visual": {
+      "type": "room",
+      "n": 8,
+      "subject": 6,
+      "answer": "1",
+      "upto": 6,
+      "step": 0.45,
+      "delay": 1.2,
+      "caption": "He hears the others *first*."
+     }
+    },
+    {
+     "narration": "There were eighteen rounds. In twelve of them, the group gave the same wrong answer, picking lines that were off by three quarters of an inch, up to almost two inches.",
+     "claims": [
+      "A08",
+      "A05"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*18* rounds.",
+        "*12* of them rigged."
+       ],
+       "delays": [
+        0,
+        1.4
+       ]
+      },
+      {
+       "type": "lines",
+       "standard": 3,
+       "options": [
+        3.75,
+        4.25,
+        3
+       ],
+       "correct": 2,
+       "group": 0,
+       "groupAt": 0.8,
+       "truthAt": 2.4,
+       "groupText": "The group says *1*",
+       "at": "picking"
+      }
+     ]
+    },
+    {
+     "narration": "They were told to answer clearly and firmly. Not to argue with him. Not even to look directly at him.",
+     "claims": [
+      "A04"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Clearly. Firmly.",
+       "No arguing.",
+       "No *eye contact*."
+      ],
+      "delays": [
+       0,
+       2.0,
+       3.6
+      ]
+     }
+    },
+    {
+     "narration": "Asch himself, as the experimenter, recorded every answer without surprise. He showed neither displeasure nor approval. For most of the real participants, it was still a situation of appreciable tension.",
+     "claims": [
+      "A21",
+      "A20"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The experimenter:",
+        "no surprise.",
+        "No *approval*."
+       ],
+       "delays": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "For most participants:",
+        "*appreciable tension*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ],
+       "color": "violet",
+       "at": "for"
+      }
+     ]
+    },
+    {
+     "narration": "A control group did the same task alone, writing their answers down. Thirty-five of thirty-seven made no mistakes at all.",
+     "claims": [
+      "A09"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The control group:",
+        "*alone*, in writing."
+       ],
+       "delays": [
+        0,
+        0.8
+       ]
+      },
+      {
+       "type": "stat",
+       "value": 35,
+       "suffix": " of 37",
+       "line": "made *no* mistakes alone",
+       "at": "thirty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The famous number",
+   "scenes": [
+    {
+     "narration": "With the group, things changed. Across all 123 men, 36.8% of the answers on the rigged rounds were errors.",
+     "claims": [
+      "A10",
+      "A06"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "stat",
+       "value": 36.8,
+       "line": "of answers on the rigged rounds were *errors*",
+       "sub": "123 participants · versus under 1% alone",
+       "color": "violet",
+       "at": "across"
+      }
+     ],
+     "computed": {
+      "1": "under 1 per cent alone (A09)"
+     }
+    },
+    {
+     "narration": "Asch put it plainly. The majority distorted one third of the estimates.",
+     "claims": [
+      "A10"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“The majority distorted",
+       "*one-third* of the reported estimates.”"
+      ],
+      "delays": [
+       0,
+       0.8
+      ]
+     }
+    },
+    {
+     "narration": "An error here meant moving toward the group. Sometimes all the way. Sometimes to a compromise, a line between the truth and the group's pick.",
+     "claims": [
+      "A10"
+     ],
+     "shots": [
+      {
+       "type": "lines",
+       "standard": 3,
+       "options": [
+        3.75,
+        4.25,
+        3
+       ],
+       "correct": 2,
+       "group": 1,
+       "groupAt": 0.6,
+       "groupText": "The group says *2*"
+      },
+      {
+       "type": "lines",
+       "standard": 3,
+       "options": [
+        3.75,
+        4.25,
+        3
+       ],
+       "correct": 2,
+       "group": 0,
+       "groupAt": 0.3,
+       "groupText": "A compromise: *1*",
+       "at": "compromise"
+      }
+     ]
+    },
+    {
+     "narration": "But averages hide people. A quarter of the men never went along once. About as many went along eight to twelve times. Everyone else was somewhere in between.",
+     "claims": [
+      "A11"
+     ],
+     "computed": {
+      "49": "100 - 24 - 27 (A11: 'one-half' in between)",
+      "100": "A11's percentages drawn as 100 dots"
+     },
+     "visual": {
+      "type": "grid",
+      "groups": [
+       {
+        "n": 24,
+        "color": "teal",
+        "label": "never went along"
+       },
+       {
+        "n": 27,
+        "color": "violet",
+        "label": "went along 8 to 12 times"
+       },
+       {
+        "n": 49,
+        "color": "dim",
+        "label": "somewhere in between"
+       }
+      ],
+      "delays": [
+       1.6,
+       4.2,
+       7.0
+      ],
+      "note": "out of every 100 men"
+     }
+    },
+    {
+     "narration": "Asch stressed exactly this. The men ranged from complete independence to complete acquiescence.",
+     "claims": [
+      "A18"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "From complete *independence*",
+       "to complete acquiescence."
+      ],
+      "delays": [
+       0,
+       1.6
+      ]
+     }
+    },
+    {
+     "narration": "So both famous numbers are true. Three in four men gave in at least once. And about two in three answers still held firm.",
+     "claims": [
+      "A12"
+     ],
+     "shots": [
+      {
+       "type": "split",
+       "left": {
+        "head": "Gave in at least once",
+        "value": "76%",
+        "note": "of the men"
+       },
+       "right": {
+        "head": "Answers that held firm",
+        "value": "63%",
+        "note": "of all rigged rounds"
+       },
+       "rightAt": 3.8
+      }
+     ]
+    },
+    {
+     "narration": "Which one you quote decides the story you tell.",
+     "claims": [
+      "A12"
+     ],
+     "visual": {
+      "type": "myth",
+      "mythHead": "Story one",
+      "myth": "Three in four people conformed.",
+      "paperHead": "Story two",
+      "paper": "Most answers *held firm*.",
+      "paperAt": 1.4
+     }
+    }
+   ]
+  },
+  {
+   "title": "What they said afterwards",
+   "scenes": [
+    {
+     "narration": "Right after each session, Asch interviewed the real participant on his own. Those interviews are the most revealing part of the report.",
+     "claims": [
+      "A19"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "room",
+       "n": 2,
+       "subject": 1,
+       "answer": "?",
+       "upto": 1,
+       "delay": 0.8,
+       "caption": "One by one, *interviewed*.",
+       "at": "asch"
+      }
+     ]
+    },
+    {
+     "narration": "Some who went along had simply lost confidence. In the report's words, they concluded, I am wrong, they are right.",
+     "claims": [
+      "A14"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“I am wrong,",
+       "they are *right*.”"
+      ],
+      "delays": [
+       2.4,
+       3.2
+      ]
+     }
+    },
+    {
+     "narration": "Others knew the answer, but couldn't face standing out. Asch describes an imperious desire not to appear different.",
+     "claims": [
+      "A15"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“An imperious desire",
+       "not to appear *different*.”"
+      ],
+      "delays": [
+       2.6,
+       3.4
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "And some did the opposite. They suspected the group was right, and still answered with their own eyes.",
+     "claims": [
+      "A15"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Convinced the group was right.",
+       "Answered *independently* anyway."
+      ],
+      "delays": [
+       0.6,
+       2.6
+      ]
+     }
+    },
+    {
+     "narration": "Then there's the strangest finding. People who went along a lot badly underestimated it. Some said they'd followed once or twice, when they had done it ten or twelve times. One man said, two times, to be precise.",
+     "claims": [
+      "A13"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "How often did *you* go along?"
+      },
+      {
+       "type": "split",
+       "left": {
+        "head": "What they said",
+        "value": "1–2×",
+        "note": "“Two times, to be precise.”"
+       },
+       "right": {
+        "head": "What they did",
+        "value": "10–12×"
+       },
+       "rightAt": 3.6,
+       "at": "some"
+      }
+     ]
+    },
+    {
+     "narration": "Others saw it clearly afterwards. One man told Asch the experience would teach him a lesson, to stand up for what he thought was right. He added that he was a little ashamed of himself.",
+     "claims": [
+      "A22"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "“This will teach me a lesson",
+        "to stand up for what I think is *right*.”"
+       ],
+       "delays": [
+        1.6,
+        2.6
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "“I'm a little *ashamed* of myself.”"
+       ],
+       "delays": [
+        0
+       ],
+       "color": "violet",
+       "at": "he"
+      }
+     ]
+    },
+    {
+     "narration": "So did the group change what they saw? Asch found no evidence of that. He thought the bending happened in judgment, not in the eyes.",
+     "claims": [
+      "A16"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "Did the group change what they *saw*?"
+      },
+      {
+       "type": "words",
+       "text": [
+        "No evidence of changed *perception*.",
+        "The bending happened in *judgment*."
+       ],
+       "delays": [
+        0,
+        1.8
+       ],
+       "at": "asch"
+      }
+     ]
+    },
+    {
+     "narration": "One variation points the same way. When the real participant could write his answers instead of saying them, errors fell to 12.5%.",
+     "claims": [
+      "A17"
+     ],
+     "computed": {
+      "36": "Asch's 36.8% (A10) for comparison",
+      "8": "Asch's 36.8% (A10)"
+     },
+     "visual": {
+      "type": "bars",
+      "title": "Errors on the rigged rounds",
+      "items": [
+       {
+        "label": "Answer said out loud",
+        "value": 36.8,
+        "color": "violet"
+       },
+       {
+        "label": "Answer written down",
+        "value": 12.5,
+        "color": "teal"
+       }
+      ],
+      "max": 40,
+      "stagger": 3.0
+     }
+    },
+    {
+     "narration": "But only fourteen people took part in that version, and Asch wrote that he couldn't establish a conclusive difference.",
+     "claims": [
+      "A17"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Only *14* people.",
+       "No conclusive difference."
+      ],
+      "delays": [
+       0,
+       1.6
+      ],
+      "color": "violet"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bern, 2021",
+   "scenes": [
+    {
+     "narration": "So is this a relic of the 1950s? In spring 2021, two sociologists at the University of Bern ran the experiment again, with 210 people.",
+     "claims": [
+      "F01",
+      "F02"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "paper",
+       "source_id": "franzen2023",
+       "tag": "Replication",
+       "rows": [
+        "*210* participants",
+        "University of Bern, Switzerland",
+        "March to April 2021"
+       ],
+       "at": "in"
+      }
+     ]
+    },
+    {
+     "narration": "Five confederates and one real participant per group. Ten rounds, six of them rigged.",
+     "claims": [
+      "F02",
+      "F03"
+     ],
+     "visual": {
+      "type": "room",
+      "n": 6,
+      "subject": 4,
+      "answer": "1",
+      "upto": 6,
+      "step": 0.3,
+      "delay": 0.4,
+      "showQuestion": true,
+      "caption": "*5* confederates, *1* real participant."
+     }
+    },
+    {
+     "narration": "The error rate came out at 33%. Close to Asch's original result.",
+     "claims": [
+      "F04",
+      "F02"
+     ],
+     "computed": {
+      "36": "Asch's 36.8% (A10) for comparison",
+      "8": "Asch's 36.8% (A10)",
+      "1956": "year of Asch's report (P01)"
+     },
+     "visual": {
+      "type": "bars",
+      "title": "Errors on the rigged rounds",
+      "items": [
+       {
+        "label": "Asch, 1956",
+        "value": 36.8,
+        "color": "dim"
+       },
+       {
+        "label": "Bern, 2021",
+        "value": 33,
+        "color": "violet"
+       }
+      ],
+      "max": 40,
+      "stagger": 1.2
+     }
+    },
+    {
+     "narration": "It varied a lot by round, from 10% on the easiest rigged round to 47% on the hardest. And when the group answered correctly, almost nobody erred.",
+     "claims": [
+      "F06"
+     ],
+     "visual": {
+      "type": "bars",
+      "title": "Errors by rigged round",
+      "items": [
+       {
+        "label": "Easiest",
+        "value": 10,
+        "color": "teal"
+       },
+       {
+        "label": "Hardest",
+        "value": 47,
+        "color": "violet"
+       }
+      ],
+      "max": 50,
+      "stagger": 1.6
+     }
+    },
+    {
+     "narration": "Then they added money. Half the groups were paid a small bonus for every correct answer. Errors fell to 25%. Lower, but the pull was still there.",
+     "claims": [
+      "F05",
+      "F04"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Then they added *money*."
+       ],
+       "delays": [
+        0
+       ]
+      },
+      {
+       "type": "bars",
+       "title": "Errors on the rigged rounds",
+       "items": [
+        {
+         "label": "No reward",
+         "value": 33,
+         "color": "violet"
+        },
+        {
+         "label": "Paid per correct answer",
+         "value": 25,
+         "color": "teal"
+        }
+       ],
+       "max": 40,
+       "stagger": 1.4,
+       "at": "half"
+      }
+     ]
+    },
+    {
+     "narration": "That matters, because earlier studies disagreed. One found money increased conformity when the task was hard, and reduced it when the task was easy. And the Bern bonus was small. Whether a bigger reward would shrink the effect further is still untested.",
+     "claims": [
+      "F10",
+      "F11"
+     ],
+     "shots": [
+      {
+       "type": "split",
+       "left": {
+        "head": "Hard task",
+        "value": "More",
+        "note": "conformity with money"
+       },
+       "right": {
+        "head": "Easy task",
+        "value": "Less",
+        "note": "conformity with money"
+       },
+       "rightAt": 4.6
+      },
+      {
+       "type": "words",
+       "text": [
+        "A small bonus.",
+        "Bigger rewards: *untested*."
+       ],
+       "delays": [
+        0,
+        3.2
+       ],
+       "color": "violet",
+       "at": "and"
+      }
+     ]
+    },
+    {
+     "narration": "They also asked five political questions, with the group answering first. Should citizens get more liberties? With a group saying yes, 81% agreed. With a group saying no, 33%.",
+     "claims": [
+      "F07"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "Should citizens get *more liberties*?"
+      },
+      {
+       "type": "bars",
+       "title": "Agreed",
+       "items": [
+        {
+         "label": "Group said yes",
+         "value": 81,
+         "color": "teal"
+        },
+        {
+         "label": "Group said no",
+         "value": 33,
+         "color": "violet"
+        }
+       ],
+       "max": 90,
+       "stagger": 1.8,
+       "at": "with"
+      }
+     ]
+    },
+    {
+     "narration": "Across the five questions, the group moved answers by 38 points on average.",
+     "claims": [
+      "F07"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": 38,
+      "suffix": " pts",
+      "line": "average shift on *political* questions",
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "And who conformed? Not, as you might guess, the less intelligent or the less confident. Intelligence, self-esteem and the need for approval showed no link.",
+     "claims": [
+      "F08"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "So who *conformed*?"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Intelligence: no link.",
+        "Self-esteem: no link.",
+        "Need for approval: no link."
+       ],
+       "delays": [
+        0,
+        0.9,
+        1.8
+       ],
+       "at": "intelligence"
+      }
+     ]
+    },
+    {
+     "narration": "Only openness was linked, and the authors say even that needs to be replicated. Their participants were also mostly students, and strangers to each other.",
+     "claims": [
+      "F08",
+      "F09"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Openness: a link,",
+        "to be *replicated*."
+       ],
+       "delays": [
+        0,
+        1.2
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Mostly students.",
+        "All *strangers*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ],
+       "color": "violet",
+       "at": "their"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two decades of studies",
+   "scenes": [
+    {
+     "narration": "In 2024, a systematic review looked at conformity research since 2004. Forty-eight articles made the cut.",
+     "claims": [
+      "P02",
+      "R01"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "paper",
+       "source_id": "capuano2024",
+       "tag": "Systematic review",
+       "rows": [
+        "Research since 2004",
+        "*48* articles included",
+        "A review, not a meta-analysis"
+       ],
+       "at": "in"
+      }
+     ]
+    },
+    {
+     "narration": "Its first conclusion: conformity keeps showing up, across many different settings.",
+     "claims": [
+      "R02"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Conformity keeps showing up,",
+       "across *many settings*."
+      ],
+      "delays": [
+       0,
+       1.2
+      ]
+     }
+    },
+    {
+     "narration": "Four year olds, matching animal pictures, went with the group on more than a third of trials. People went along with humans more than with robots. One study found a strong effect even on moral dilemmas. And in virtual reality, about 63% of 38 people followed computer generated agents.",
+     "claims": [
+      "R10",
+      "R11",
+      "R12"
+     ],
+     "computed": {
+      "4": "four-year-olds (R10 evidence: 4-year-old)"
+     },
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Four-year-olds:",
+        "more than *a third* of trials."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Humans pull harder",
+        "than *robots*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "color": "violet",
+       "at": "people"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Moral dilemmas:",
+        "a *strong* effect."
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "at": "one"
+      },
+      {
+       "type": "stat",
+       "value": 63,
+       "line": "followed *virtual* agents",
+       "sub": "one study, 38 people",
+       "at": "and"
+      }
+     ]
+    },
+    {
+     "narration": "Psychologists usually describe two pulls. Informational influence: you're unsure, so the group looks like evidence. Normative influence: you want to be accepted, so you go along.",
+     "claims": [
+      "R03"
+     ],
+     "visual": {
+      "type": "duo",
+      "items": [
+       {
+        "head": "To be right",
+        "body": "*Informational* influence: unsure, so the group looks like evidence.",
+        "icon": "target",
+        "at": 1.6
+       },
+       {
+        "head": "To belong",
+        "body": "*Normative* influence: wanting to be accepted.",
+        "icon": "people",
+        "color": "violet",
+        "at": 6.2
+       }
+      ]
+     }
+    },
+    {
+     "narration": "Asch's interviews had both. Some men decided the group must know better. Others knew better, and gave in anyway.",
+     "claims": [
+      "A14",
+      "A15"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“They must know better.”",
+       "“I know better. *But.*”"
+      ],
+      "delays": [
+       1.2,
+       3.4
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "Studies in the review found more conformity in public answers than in private ones. And one study found people went along less in a computer chat than face to face.",
+     "claims": [
+      "R04",
+      "R08"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*Public* answers:",
+        "more conformity than private ones."
+       ],
+       "delays": [
+        0,
+        0.9
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Computer chat:",
+        "*less* than face to face."
+       ],
+       "delays": [
+        0,
+        0.9
+       ],
+       "color": "violet",
+       "at": "one"
+      }
+     ]
+    },
+    {
+     "narration": "The review calls unanimity one of the most important factors of all. A group that fully agrees pulls hardest.",
+     "claims": [
+      "R06"
+     ],
+     "visual": {
+      "type": "room",
+      "n": 8,
+      "subject": 6,
+      "answer": "1",
+      "upto": 8,
+      "step": 0.1,
+      "delay": 0.3,
+      "caption": "*Unanimous*: the strongest pull."
+     }
+    },
+    {
+     "narration": "Culture is less clear. One large analysis found more conformity in collectivist cultures. A later study across three countries found no difference. The evidence is mixed.",
+     "claims": [
+      "R09"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Culture?",
+        "The evidence is *mixed*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "split",
+       "left": {
+        "head": "One analysis",
+        "value": "More",
+        "note": "in collectivist cultures"
+       },
+       "right": {
+        "head": "A later study",
+        "value": "No difference",
+        "note": "across three countries"
+       },
+       "rightAt": 2.8,
+       "at": "one"
+      }
+     ]
+    },
+    {
+     "narration": "One finding fits Asch's interviews uncomfortably well. People tend to see themselves as less conformist than their peers.",
+     "claims": [
+      "R05",
+      "A13"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Most of us think",
+       "we'd be the *exception*."
+      ],
+      "delays": [
+       1.6,
+       2.6
+      ]
+     }
+    },
+    {
+     "narration": "What the review doesn't offer is a trick for resisting. It says plainly that how to resist majority influence is still unclear.",
+     "claims": [
+      "R07"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "How to resist?",
+       "Still *unclear*."
+      ],
+      "delays": [
+       1.0,
+       2.4
+      ],
+      "color": "violet"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The answer",
+   "scenes": [
+    {
+     "narration": "So, why would someone call a line the wrong length, when they can see it isn't?",
+     "no_claim": "callback to the episode's question",
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "question",
+       "text": "Why call a line the *wrong length*?",
+       "at": "why"
+      }
+     ]
+    },
+    {
+     "narration": "Not because the crowd changed what they saw. Because saying it out loud, alone, against everyone, has a cost.",
+     "claims": [
+      "A16",
+      "A17"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Not what they *saw*.",
+       "What they'd *say*, out loud."
+      ],
+      "delays": [
+       0,
+       2.6
+      ]
+     }
+    },
+    {
+     "narration": "A quarter of Asch's men paid that cost every single time. Most answers paid it. And many of those who didn't never quite noticed.",
+     "claims": [
+      "A11",
+      "A12",
+      "A13"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "A quarter: *never* gave in.",
+       "Most answers: *held firm*.",
+       "Many who gave in: didn't *notice*."
+      ],
+      "delays": [
+       0,
+       2.8,
+       4.6
+      ]
+     }
+    },
+    {
+     "narration": "Which line matches? Three. It always was.",
+     "claims": [
+      "A02"
+     ],
+     "visual": {
+      "type": "lines",
+      "standard": 3,
+      "options": [
+       3.75,
+       4.25,
+       3
+      ],
+      "correct": 2,
+      "truthAt": 1.2,
+      "source": ""
+     }
+    },
+    {
+     "seconds": 12,
+     "claims": [
+      "P01",
+      "P02"
+     ],
+     "visual": {
+      "type": "end",
+      "text": "Every claim in this video is sourced in the description.",
+      "sub": "Asch (1956) · Franzen & Mader (2023) · Capuano & Chekroun (2024)"
+     },
+     "computed": {
+      "2023": "publication year of Franzen & Mader (ledger source franzen2023)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "assets": {
+    "music_original_bed": {
+      "kind": "music",
+      "generated": true,
+      "title": "Original music bed (code-made)",
+      "source_page": "studio/music.py",
+      "license": "Original work made for this channel in code (no samples, no third-party material)",
+      "license_code": "original",
+      "license_url": "",
+      "author": "The Human Experiment",
+      "credit": "Music: original, made for this channel.",
+      "status": "ok",
+      "status_reason": "made in this repo by studio/music.py; each render records the file's SHA-256 in rights.json",
+      "content_id": "clear",
+      "checked": "2026-12-07"
+    }
+  }
+}

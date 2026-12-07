@@ -1,0 +1,20 @@
+.venv/
+models/
+out/
+cache/
+secrets/
+assets/media/
+video/node_modules/
+video/public/jobs/
+__pycache__/
+*.pyc
+# never in this PUBLIC repo: owner's guide, moodboards, shared studio notes, renders, stock downloads
+docs/human-experiment/
+refs/
+STUDIO.md
+*.mp4
+*.mov
+*.pdf
+published/
+thumbnails/
+history/

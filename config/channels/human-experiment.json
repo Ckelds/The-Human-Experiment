@@ -1,0 +1,18 @@
+{
+  "name": "The Human Experiment",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "default_language": "en",
+    "made_for_kids": false,
+    "contains_synthetic_media": true
+  },
+  "keywords": ["psychology", "behavioral science", "social psychology", "experiments", "conformity", "decision making",
+               "human behavior", "research explained"],
+  "playlists": {
+    "Classic Experiments, Rechecked": "Famous psychology experiments told from the original papers, with what replications found since."
+  },
+  "episodes": {
+    "follow-the-crowd": ["Classic Experiments, Rechecked"]
+  }
+}

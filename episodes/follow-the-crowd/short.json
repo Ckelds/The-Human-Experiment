@@ -1,0 +1,582 @@
+{
+ "format": "short",
+ "title": "Why Humans Follow the Crowd",
+ "youtube_title": "Would you say the wrong line? The real Asch results",
+ "angle": "The famous conformity experiment is usually told as 'most people are sheep', but the original 1956 report shows two in three answers held firm, and the people who gave in most didn't remember doing it.",
+ "description_intro": "Which line matches? In Solomon Asch's conformity experiment, a room of people gave the same wrong answer out loud. Here is what the original 1956 report actually found, and what a 2021 replication in Bern added.",
+ "tags": [
+  "Asch experiment",
+  "conformity",
+  "social psychology",
+  "psychology experiment",
+  "peer pressure",
+  "behavioral science"
+ ],
+ "hashtags": [
+  "#psychology",
+  "#conformity",
+  "#shorts"
+ ],
+ "music_seed": 11,
+ "chapters": [
+  {
+   "title": "",
+   "scenes": [
+    {
+     "narration": "Which line matches the one on the left? One, two, or three?",
+     "claims": [
+      "A02"
+     ],
+     "visual": {
+      "type": "lines",
+      "standard": 3,
+      "options": [
+       3.75,
+       4.25,
+       3
+      ],
+      "correct": 2,
+      "source": ""
+     }
+    },
+    {
+     "narration": "Easy. Now picture a row of strangers answering out loud before you. And every single one of them says *one*.",
+     "claims": [
+      "A01",
+      "A02",
+      "A03"
+     ],
+     "shots": [
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 0,
+       "caption": "They answer *out loud*, in seating order."
+      },
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 6,
+       "step": 0.3,
+       "delay": 0.2,
+       "at": "every",
+       "caption": "You're second to last."
+      }
+     ]
+    },
+    {
+     "narration": "This is Solomon Asch's experiment from the 1950s. Everyone else in the room was secretly working for him.",
+     "claims": [
+      "F01",
+      "A01"
+     ],
+     "shots": [
+      {
+       "type": "lines",
+       "standard": 3,
+       "options": [
+        3.75,
+        4.25,
+        3
+       ],
+       "correct": 2,
+       "group": 0,
+       "groupAt": 0.6,
+       "groupText": "The group says *1*"
+      },
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 8,
+       "step": 0.08,
+       "delay": 0.1,
+       "at": "everyone",
+       "caption": "Everyone else was *in on it*."
+      }
+     ]
+    },
+    {
+     "narration": "On twelve of eighteen rounds, they all gave the same wrong answer. Firmly. Without arguing.",
+     "claims": [
+      "A08",
+      "A04"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*12* of 18 rounds:",
+        "the same wrong answer."
+       ],
+       "delays": [
+        0,
+        0.9
+       ]
+      },
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 8,
+       "step": 0.05,
+       "delay": 0.05,
+       "at": "firmly",
+       "caption": "Firm. Polite. *Wrong*."
+      }
+     ]
+    },
+    {
+     "narration": "Alone, writing answers down, people almost never got it wrong. Less than 1% of the time.",
+     "claims": [
+      "A09"
+     ],
+     "shots": [
+      {
+       "type": "bars",
+       "title": "Wrong answers, critical rounds",
+       "items": [
+        {
+         "label": "Alone, in writing",
+         "value": 1,
+         "text": "<1%",
+         "color": "dim"
+        }
+       ],
+       "max": 40
+      },
+      {
+       "type": "stat",
+       "value": 1,
+       "prefix": "<",
+       "line": "wrong when judging *alone*",
+       "at": "less"
+      }
+     ]
+    },
+    {
+     "narration": "With the group, 36.8% of their answers on those rounds were wrong.",
+     "claims": [
+      "A10"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": 36.8,
+      "line": "of answers were *wrong*",
+      "sub": "with a unanimous wrong majority",
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "That's the part everyone remembers. But look closer. About two in three answers still held firm.",
+     "claims": [
+      "A12"
+     ],
+     "shots": [
+      {
+       "type": "myth",
+       "mythHead": "What gets retold",
+       "myth": "Most people just follow the crowd.",
+       "paper": "",
+       "paperAt": 99
+      },
+      {
+       "type": "words",
+       "text": [
+        "About *two in three*",
+        "answers held firm."
+       ],
+       "delays": [
+        0,
+        0.5
+       ],
+       "at": "about"
+      }
+     ]
+    },
+    {
+     "narration": "A quarter of the men never gave in once. About as many gave in eight times or more.",
+     "claims": [
+      "A11"
+     ],
+     "computed": {
+      "49": "100 - 24 - 27 (A11: 'one-half' in between)",
+      "100": "A11's percentages drawn as 100 dots"
+     },
+     "visual": {
+      "type": "grid",
+      "groups": [
+       {
+        "n": 24,
+        "color": "teal",
+        "label": "never gave in"
+       },
+       {
+        "n": 49,
+        "color": "dim",
+        "label": "gave in 1 to 7 times"
+       },
+       {
+        "n": 27,
+        "color": "violet",
+        "label": "gave in 8 to 12 times"
+       }
+      ],
+      "note": "out of every 100 men",
+      "delays": [
+       0.6,
+       1.2,
+       3.0
+      ]
+     }
+    },
+    {
+     "narration": "And the ones who gave in most? Afterwards, some said they'd gone along once or twice. They'd done it ten or twelve times.",
+     "claims": [
+      "A13"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "And the ones who gave in *most*?"
+      },
+      {
+       "type": "split",
+       "left": {
+        "head": "What they said",
+        "value": "1–2×",
+        "note": "“Two times, to be precise.”"
+       },
+       "right": {
+        "head": "What they did",
+        "value": "10–12×"
+       },
+       "rightAt": 99,
+       "at": "afterwards"
+      },
+      {
+       "type": "split",
+       "left": {
+        "head": "What they said",
+        "value": "1–2×",
+        "note": "“Two times, to be precise.”"
+       },
+       "right": {
+        "head": "What they did",
+        "value": "10–12×"
+       },
+       "rightAt": 0.3,
+       "at": "done"
+      }
+     ]
+    },
+    {
+     "narration": "And most of us think we'd be the exception. People tend to see themselves as less conformist than their peers.",
+     "claims": [
+      "R05"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "Would *you* have held firm?"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Most people rate themselves",
+        "*less* conformist",
+        "than their peers."
+       ],
+       "delays": [
+        0,
+        0.5,
+        1.0
+       ],
+       "at": "people"
+      }
+     ]
+    },
+    {
+     "narration": "Old news? In 2021, researchers in Bern ran it again with 210 people, mostly students. The error rate was 33%.",
+     "claims": [
+      "F02",
+      "F09",
+      "F04",
+      "P01"
+     ],
+     "computed": {
+      "36": "Asch's 36.8% (A10), shown for comparison",
+      "8": "Asch's 36.8% (A10)"
+     },
+     "shots": [
+      {
+       "type": "timeline",
+       "items": [
+        {
+         "year": "1956",
+         "text": "Asch's report"
+        },
+        {
+         "year": "2021",
+         "text": "Run again in Bern"
+        }
+       ]
+      },
+      {
+       "type": "paper",
+       "source_id": "franzen2023",
+       "tag": "Replication",
+       "rows": [
+        "210 people, University of *Bern*",
+        "Spring 2021"
+       ],
+       "at": "210"
+      },
+      {
+       "type": "stat",
+       "value": 33,
+       "line": "wrong answers in *2021*",
+       "sub": "Asch's original: 36.8%",
+       "at": "error"
+      }
+     ]
+    },
+    {
+     "narration": "Paying people for every right answer only brought it down to 25%.",
+     "claims": [
+      "F05",
+      "F04",
+      "F02"
+     ],
+     "visual": {
+      "type": "bars",
+      "title": "Wrong answers, Bern 2021",
+      "items": [
+       {
+        "label": "No reward",
+        "value": 33,
+        "color": "violet"
+       },
+       {
+        "label": "Paid per right answer",
+        "value": 25,
+        "color": "teal"
+       }
+      ],
+      "max": 40
+     }
+    },
+    {
+     "narration": "It even worked on politics. With the group saying yes to more liberties for citizens, 81% agreed. With the group saying no, 33%.",
+     "claims": [
+      "F07"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Not just lines.",
+        "*Politics*, too."
+       ],
+       "delays": [
+        0,
+        0.6
+       ]
+      },
+      {
+       "type": "bars",
+       "title": "More liberties for citizens?",
+       "items": [
+        {
+         "label": "Group says yes",
+         "value": 81,
+         "color": "teal"
+        },
+        {
+         "label": "Group says no",
+         "value": 33,
+         "color": "violet"
+        }
+       ],
+       "max": 90,
+       "stagger": 1.6,
+       "at": "81"
+      }
+     ]
+    },
+    {
+     "narration": "So why do we go along? Two pulls. We want to be right, and maybe the crowd knows something. And we want to belong.",
+     "claims": [
+      "R03"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "So why do we *go along*?"
+      },
+      {
+       "type": "duo",
+       "items": [
+        {
+         "head": "To be right",
+         "body": "Maybe the crowd knows something.",
+         "icon": "target",
+         "at": 0.6
+        },
+        {
+         "head": "To belong",
+         "body": "Nobody wants to stand out.",
+         "icon": "people",
+         "color": "violet",
+         "at": 2.6
+        }
+       ],
+       "at": "want"
+      }
+     ]
+    },
+    {
+     "narration": "Asch heard both. Some decided, I am wrong, they are right. Others simply couldn't stand looking different.",
+     "claims": [
+      "A14",
+      "A15"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "“I am wrong,",
+        "they are *right*.”"
+       ],
+       "delays": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Or simply:",
+        "don't look *different*."
+       ],
+       "delays": [
+        0,
+        0.5
+       ],
+       "color": "violet",
+       "at": "others"
+      }
+     ]
+    },
+    {
+     "narration": "When the real participant could write his answers instead of saying them, errors fell to 12.5%. A small test, just fourteen people.",
+     "claims": [
+      "A17"
+     ],
+     "shots": [
+      {
+       "type": "room",
+       "n": 8,
+       "subject": 6,
+       "answer": "1",
+       "upto": 8,
+       "step": 0.05,
+       "delay": 0.05,
+       "caption": "Same room. He *writes* his answer."
+      },
+      {
+       "type": "bars",
+       "title": "Wrong answers, critical rounds",
+       "items": [
+        {
+         "label": "Said out loud",
+         "value": 36.8,
+         "color": "violet"
+        },
+        {
+         "label": "Written down",
+         "value": 12.5,
+         "color": "teal"
+        }
+       ],
+       "max": 40,
+       "at": "errors"
+      },
+      {
+       "type": "words",
+       "text": [
+        "A small test:",
+        "just *14* people."
+       ],
+       "delays": [
+        0,
+        0.5
+       ],
+       "at": "small"
+      }
+     ],
+     "computed": {
+      "36": "Asch's 36.8% (A10) for comparison",
+      "8": "Asch's 36.8% (A10)"
+     }
+    },
+    {
+     "narration": "Asch found no sign the group changed what they saw. It changed what they were willing to say out loud.",
+     "claims": [
+      "A16",
+      "A17"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The group didn't change",
+        "what they *saw*."
+       ],
+       "delays": [
+        0,
+        0.6
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "It changed what they'd",
+        "*say out loud*."
+       ],
+       "delays": [
+        0,
+        0.6
+       ],
+       "color": "violet",
+       "at": "it"
+      }
+     ]
+    },
+    {
+     "narration": "So. Which line would you pick?",
+     "claims": [
+      "A02"
+     ],
+     "visual": {
+      "type": "lines",
+      "standard": 3,
+      "options": [
+       3.75,
+       4.25,
+       3
+      ],
+      "correct": 2,
+      "source": ""
+     }
+    }
+   ]
+  }
+ ]
+}

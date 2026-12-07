@@ -1,0 +1,932 @@
+{
+  "topic": "Why Humans Follow the Crowd",
+  "question": "Why would a person say a line is the wrong length when they can see it is not?",
+  "verified_on": "2026-12-07",
+  "verified_by": "Claude (channel session), full text of all three papers read; owner to spot-check",
+  "rules": "Every claim the narration or a screen makes cites a claim id here. A claim is usable only with status 'verified' and checked 'found' (its evidence passages found in the source's full text by `python -m studio research-check`). Paper texts are cached in cache/sources/ and never committed (copyright). Interpretation is labelled as interpretation; computed numbers name their inputs.",
+  "sources": {
+    "asch1956": {
+      "citation": "Asch, S. E. (1956). Studies of independence and conformity: I. A minority of one against a unanimous majority. Psychological Monographs: General and Applied, 70(9, Whole No. 416), 1-70.",
+      "short": "Asch (1956)",
+      "doi": "10.1037/h0093718",
+      "url": "https://doi.org/10.1037/h0093718",
+      "design": "laboratory experiment (line judgments) with an instructed majority; control group judging alone in writing; variations (Experiments 2-7)",
+      "sample": "123 critical subjects, male white college students aged 17-25 (mean 20) from three institutions; control group of 37",
+      "access": "full text read (70-page scan of the publisher's print); not open access, local text not stored in git",
+      "fulltext_url": "",
+      "licence": "copyright American Psychological Association: cite and paraphrase only, no page images on screen",
+      "text": "cache/sources/asch1956.json",
+      "authors": "Solomon E. Asch",
+      "year": "1956",
+      "title": "Studies of independence and conformity: I. A minority of one against a unanimous majority",
+      "journal": "Psychological Monographs"
+    },
+    "franzen2023": {
+      "citation": "Franzen, A., & Mader, S. (2023). The power of social influence: A replication and extension of the Asch experiment. PLOS ONE, 18(11), e0294325.",
+      "short": "Franzen & Mader (2023)",
+      "doi": "10.1371/journal.pone.0294325",
+      "url": "https://doi.org/10.1371/journal.pone.0294325",
+      "design": "laboratory replication with 5 confederates and 1 naive subject per group, randomised incentive condition, political-opinion extension, personality questionnaire",
+      "sample": "210 participants recruited at the University of Bern (202 valid), March 16 - April 30, 2021",
+      "access": "open access, full text (PDF) read",
+      "fulltext_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0294325&type=printable",
+      "licence": "CC BY 4.0 (text and figures)",
+      "text": "cache/sources/franzen2023.json",
+      "authors": "Franzen & Mader",
+      "year": "2023",
+      "title": "The power of social influence: A replication and extension of the Asch experiment",
+      "journal": "PLOS ONE"
+    },
+    "capuano2024": {
+      "citation": "Capuano, C., & Chekroun, P. (2024). A Systematic Review of Research on Conformity. International Review of Social Psychology, 37(1), 13.",
+      "short": "Capuano & Chekroun (2024)",
+      "doi": "10.5334/irsp.874",
+      "url": "https://doi.org/10.5334/irsp.874",
+      "design": "systematic review (PRISMA) of conformity research since 2004; not a meta-analysis",
+      "sample": "48 articles (41 experimental, 6 literature reviews, 1 meta-analysis); search January-April 2023",
+      "access": "open access, full text (HTML) read",
+      "fulltext_url": "https://rips-irsp.com/articles/10.5334/irsp.874",
+      "licence": "CC BY 4.0",
+      "text": "cache/sources/capuano2024.json",
+      "authors": "Capuano & Chekroun",
+      "year": "2024",
+      "title": "A Systematic Review of Research on Conformity",
+      "journal": "International Review of Social Psychology"
+    }
+  },
+  "claims": [
+    {
+      "id": "A01",
+      "source": "asch1956",
+      "locator": "p. 3",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Everyone in the group except one person had been instructed to give wrong, unanimous answers on certain trials.",
+      "evidence": [
+        "All but one of the group had met previously with the experimenter and were instructed to respond on certain trials with wrong and unanimous judgments."
+      ],
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "A02",
+      "source": "asch1956",
+      "locator": "p. 3",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Groups of seven to nine men met in a classroom for what looked like a simple test of visual discrimination; answers were announced aloud in seating order, by calling out the number of a line (1, 2 or 3).",
+      "evidence": [
+        "A group of seven to nine individuals was gathered in a classroom to take part in what appeared to be a simple experiment in visual discrimination.",
+        "The individuals were instructed to announce their judgments publicly in the order in which they were seated. The comparison lines were numbered 1, 2, and 3 from left to right"
+      ],
+      "caveat": "Popular retellings label the lines A, B, C; Asch's were numbered 1, 2, 3.",
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "A03",
+      "source": "asch1956",
+      "locator": "p. 4",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The real participant nearly always sat next to last, so he heard all but one of the others before he spoke.",
+      "evidence": [
+        "The critical subject was nearly always seated before the last member of the majority.",
+        "he would hear the estimates of all but one before it was his turn to speak"
+      ],
+      "checked": "found",
+      "found_on": [
+        4
+      ]
+    },
+    {
+      "id": "A04",
+      "source": "asch1956",
+      "locator": "p. 3",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The majority was told to answer clearly and firmly but not to argue with the real participant. They were also told not to look directly at him.",
+      "evidence": [
+        "The majority was instructed to announce the judgments clearly and firmly, but not to take issue with the critical subject.",
+        "They were also advised not to look directly at him"
+      ],
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "A05",
+      "source": "asch1956",
+      "locator": "p. 3",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The wrong answers were off by 3/4 of an inch to 1 3/4 inches.",
+      "evidence": [
+        "departed from the true value by amounts ranging from 3/4 to 1 3/4 inches"
+      ],
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "A06",
+      "source": "asch1956",
+      "locator": "p. 5",
+      "kind": "sample",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The report is based on 123 real participants: male, white college students aged 17 to 25.",
+      "evidence": [
+        "The subjects were all male, white college students, ranging in age from 17 to 25; the mean age was 20.",
+        "The present report is based on a total of 123 subjects."
+      ],
+      "caveat": "A narrow 1950s sample: generalising to 'all humans' is an interpretation, not a finding.",
+      "checked": "found",
+      "found_on": [
+        5
+      ]
+    },
+    {
+      "id": "A07",
+      "source": "asch1956",
+      "locator": "p. 1 (footnote), p. 5",
+      "kind": "sample",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The participants came from three institutions, and none were Swarthmore College students (Asch's own college).",
+      "evidence": [
+        "The experiments were conducted in three institutions",
+        "among the subjects of the present series of studies there were no Swarthmore College students."
+      ],
+      "caveat": "Corrects a common retelling that the participants were Asch's Swarthmore students.",
+      "checked": "found",
+      "found_on": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "A08",
+      "source": "asch1956",
+      "locator": "pp. 3, 9",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "There were 18 comparisons; on 12 critical trials the majority gave the wrong answer.",
+      "evidence": [
+        "The entire task consisted of 18 such comparisons.",
+        "Since there was a total of twelve critical trials"
+      ],
+      "checked": "found",
+      "found_on": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "A09",
+      "source": "asch1956",
+      "locator": "p. 9",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Judging alone, in writing, a control group of 37 made almost no errors: less than 1 per cent of critical estimates.",
+      "evidence": [
+        "Thirty-five of 37 subjects made errorless estimates",
+        "The proportion of errors was less than 1 per cent of the total number of critical estimates."
+      ],
+      "checked": "found",
+      "found_on": [
+        9
+      ]
+    },
+    {
+      "id": "A10",
+      "source": "asch1956",
+      "locator": "p. 10, Table 3",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "With the unanimous wrong majority, 36.8 per cent of the 123 participants' critical estimates were errors (mean 4.41 of 12); in Asch's words the majority distorted one third of the estimates.",
+      "evidence": [
+        "36-8 were free of error. The mean number of errors in the three experimental groups varied from 4.0 to 5.2",
+        "The action of the majority distorted one-third of the reported extimates, in contrast with errors of less than 1 per cent under control conditions.",
+        "When the majority was extremist, a significant proportion of the errors were compromise reactions."
+      ],
+      "reading": "Table 3, row 'All experimental (N = 123)': mean 4.41 errors, median 3.00, mean per cent 36.8 (the scan prints 36-8; Franzen & Mader 2023 quote it as 36.8%).",
+      "caveat": "An error counts any estimate toward the majority, including compromise answers between the truth and the majority's line.",
+      "checked": "found",
+      "found_on": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "A11",
+      "source": "asch1956",
+      "locator": "p. 11",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "About a quarter (24 per cent) never erred; about as many (27 per cent) went with the majority 8 to 12 times; half made 1 to 7 errors.",
+      "evidence": [
+        "One-fourth of the experimental groups (24 per cent) gave errorless estimates, while an approximately equal number (27 per cent) gave majority-determined estimates from eight to twelve times. Between these extremes is to be found one-half of the critical group, with errors ranging from one to seven."
+      ],
+      "checked": "found",
+      "found_on": [
+        11
+      ]
+    },
+    {
+      "id": "A12",
+      "source": "asch1956",
+      "locator": "p. 11 (computed)",
+      "kind": "computed",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "So about three in four participants (76 per cent, 94 of 123) went along at least once, while about two in three of all critical answers were still correct.",
+      "evidence": [
+        "Only one-fourth of the subjects in the three experimental groups showed errorless performances"
+      ],
+      "computed": {
+        "76": "100 - 24 (A11)",
+        "94": "123 - 29 errorless (Table 3)",
+        "63": "100 - 36.8 (A10), about two in three",
+        "4": "'three in four' is 76 per cent rounded; 'two in three' is 63 per cent rounded"
+      },
+      "caveat": "Both '75% conformed' and 'a third of answers' are true; the first alone overstates how often people gave in.",
+      "checked": "found",
+      "found_on": [
+        9
+      ]
+    },
+    {
+      "id": "A13",
+      "source": "asch1956",
+      "locator": "p. 34",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In the interviews, yielding participants greatly underestimated how often they had gone along: some said once or twice after going along ten or twelve times.",
+      "evidence": [
+        "Yielding subjects underestimated their errors to a remarkable degree. It was not unusual for them to report that they erred once or twice when they had responded with the majority ten or twelve times.",
+        "\"Two times, to be precise\""
+      ],
+      "checked": "found",
+      "found_on": [
+        34
+      ]
+    },
+    {
+      "id": "A14",
+      "source": "asch1956",
+      "locator": "p. 43",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "One group of yielders lost confidence and concluded 'I am wrong, they are right.'",
+      "evidence": [
+        "The subjects included in this group were robbed of confidence by the opposition and quickly reached the conclusion \"I am wrong, they are right.\""
+      ],
+      "checked": "found",
+      "found_on": [
+        43
+      ]
+    },
+    {
+      "id": "A15",
+      "source": "asch1956",
+      "locator": "p. 70 (summary)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Others who yielded were driven by a strong wish not to appear different; and some participants stayed independent even though they believed the majority was right.",
+      "evidence": [
+        "Others who yielded lost sight of the question of accuracy, being dominated by an imperious desire not to appear different",
+        "There were, however, subjects who, while convinced that the majority was right, remained independent."
+      ],
+      "checked": "found",
+      "found_on": [
+        70
+      ]
+    },
+    {
+      "id": "A16",
+      "source": "asch1956",
+      "locator": "p. 42",
+      "kind": "interpretation",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Asch found no evidence that the group changed what people actually saw; he thought the distortion happened mainly at the level of judgment.",
+      "evidence": [
+        "In the absence of evidence it would be too far-fetched to suppose, mainly because we have no means of comprehending, that there was an actual distortion in the perceived relation of lengths. It is more likely that the distortion occurred principally at the level of judgment"
+      ],
+      "caveat": "Asch's interpretation of interview data, about a subgroup of yielders. Say 'Asch concluded', not 'science proved'.",
+      "checked": "found",
+      "found_on": [
+        42
+      ]
+    },
+    {
+      "id": "A17",
+      "source": "asch1956",
+      "locator": "pp. 55-56, 65",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "When the real participant wrote his answers instead of saying them aloud (Experiment 4, 14 people), errors fell to 12.5 per cent of critical estimates, about a third of the public level.",
+      "evidence": [
+        "the critical subject stated his estimates in writing",
+        "There were fourteen subjects in this variation.",
+        "The mean frequency of errors was 1.50, or 12.5 per cent of all critical estimates, about one-third of the errors found in Experiment 1.",
+        "Eliminating the public character of the judgment markedly lowered the majority effect (Experiment 4)."
+      ],
+      "caveat": "Only 14 people; Asch himself writes that he cannot establish a conclusive statistical difference. Always say it was a small variation.",
+      "caveat_evidence": [
+        "Because of the small number of cases in this variation and the great range of errors in Experiment 1, we cannot establish a conclusive difference statistically"
+      ],
+      "checked": "found",
+      "found_on": [
+        56,
+        65
+      ]
+    },
+    {
+      "id": "F01",
+      "source": "franzen2023",
+      "locator": "Intro, p. 1",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Asch's experiments date from the 1950s.",
+      "evidence": [
+        "The power of social influence on individuals' behavior was demonstrated already in the 1950s in a series of experiments by Solomon Asch"
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "F02",
+      "source": "franzen2023",
+      "locator": "Section 3.1-3.2, pp. 6-7",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Franzen and Mader recruited 210 people at the University of Bern and ran the experiment between March 16 and April 30, 2021, with 5 confederates and one real participant per group.",
+      "evidence": [
+        "we recruited 210 subjects on the campus of the University of Bern",
+        "we placed 5 confederates in addition to a naïve subject in a room",
+        "The experiment was conducted between March 16, 2021 and April 30, 2021.",
+        "Institute of Sociology, University of Bern"
+      ],
+      "caveat": "Bern, Switzerland (not ETH Zurich); the data are from 2021, the paper from 2023. Mostly students (mean age 22.6).",
+      "checked": "found",
+      "found_on": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "F03",
+      "source": "franzen2023",
+      "locator": "Section 3.1, p. 6",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Each group judged 10 line tasks; on 6 of them the confederates gave the wrong answer.",
+      "evidence": [
+        "We presented 10 such line tasks",
+        "In the first two trials as well as in trials number 4 and 8, confederates pointed out the correct lines.",
+        "we count the number of wrong answers in the six critical trials"
+      ],
+      "checked": "found",
+      "found_on": [
+        6,
+        9
+      ]
+    },
+    {
+      "id": "F04",
+      "source": "franzen2023",
+      "locator": "Abstract; Results p. 8",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Without incentives the error rate on critical trials was 33 per cent, close to Asch's original result.",
+      "evidence": [
+        "We find an error rate of 33% for the standard length-of-line experiment which replicates the original findings by Asch",
+        "The average of incorrect answers is 33% in the non-incentivized group"
+      ],
+      "checked": "found",
+      "found_on": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "F05",
+      "source": "franzen2023",
+      "locator": "Abstract; Conclusion p. 11",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Paying for each correct answer lowered the error rate to 25 per cent, but did not remove the group's pull.",
+      "evidence": [
+        "in the incentivized condition the error rate decreases to 25%",
+        "monetary incentives do not eliminate the effect of group pressure",
+        "We randomized subjects into two groups.",
+        "correct answers in the length of lines judgment task were incentivized"
+      ],
+      "caveat": "The reward was small (one Swiss franc per correct answer); the paper says larger rewards are untested. Do not state the amount without its US-dollar figure.",
+      "checked": "found",
+      "found_on": [
+        1,
+        6,
+        7,
+        11
+      ]
+    },
+    {
+      "id": "F06",
+      "source": "franzen2023",
+      "locator": "Section 3.1 p. 6; Results p. 8",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Errors almost never happened when the group answered correctly, and on the critical trials they ranged from 10 to 47 per cent depending on the trial.",
+      "evidence": [
+        "almost none of the naïve subjects gave an incorrect answer when the group provided the correct answer",
+        "The proportion of incorrect answers in the non-incentivized condition is relatively small in decision 3 (10%), but relatively high in decisions number 6 and 7 (44% and 47%)."
+      ],
+      "checked": "found",
+      "found_on": [
+        8
+      ]
+    },
+    {
+      "id": "F07",
+      "source": "franzen2023",
+      "locator": "Results p. 9; Conclusion p. 11",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "On five political questions, the share of 'yes' answers moved by 38 percentage points on average depending on what the group said; for example 81 per cent versus 33 per cent on giving citizens more liberties.",
+      "evidence": [
+        "81% of the subjects agreed that citizens in Switzerland should be given more liberties when the group does so, and 33% agreed to this question when the group says \"no\"",
+        "The average difference in the proportion of yes-answers is 38%-points and all 5 differences are statistically highly significant."
+      ],
+      "caveat": "Moderate, general statements; the authors note people may not have held strong views on them.",
+      "checked": "found",
+      "found_on": [
+        9
+      ]
+    },
+    {
+      "id": "F08",
+      "source": "franzen2023",
+      "locator": "Conclusion p. 11",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Apart from openness, intelligence, self-esteem, need for approval and the other personality traits measured were not linked to conforming; the openness result needs replication.",
+      "evidence": [
+        "With the exception of openness, our study finds no support that these personality traits are statistically significantly related to the susceptibility of group pressure.",
+        "the puzzling result that openness leads to less conformity must be replicated before it can count as a reliable finding"
+      ],
+      "checked": "found",
+      "found_on": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "F09",
+      "source": "franzen2023",
+      "locator": "Conclusion p. 11-12",
+      "kind": "limitation",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Limitations: the participants were students and strangers to each other.",
+      "evidence": [
+        "our subjects were also students, and hence, it would be important to have further replications with non-student samples",
+        "the subjects we investigate are strangers"
+      ],
+      "checked": "found",
+      "found_on": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "R01",
+      "source": "capuano2024",
+      "locator": "Abstract; Method",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "A 2024 systematic review screened conformity research since 2004 and included 48 articles.",
+      "evidence": [
+        "This systematic review offers a comprehensive overview of conformity research conducted since 2004.",
+        "the review identified 48 relevant articles",
+        "ultimately yielding a total of 48 articles for inclusion in this review (41 experimental or quasi-experimental articles, 6 literature reviews, and 1 meta-analysis)"
+      ],
+      "caveat": "A systematic review, not a meta-analysis: it does not compute one pooled effect.",
+      "checked": "found"
+    },
+    {
+      "id": "R02",
+      "source": "capuano2024",
+      "locator": "Abstract",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Recent studies confirm that conformity shows up across many different contexts.",
+      "evidence": [
+        "recent studies confirm the prevalence of conformity across diverse contexts"
+      ],
+      "checked": "found"
+    },
+    {
+      "id": "R03",
+      "source": "capuano2024",
+      "locator": "Discussion",
+      "kind": "theory",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Two classic explanations: normative influence (conforming because of social pressure, the wish to be accepted) and informational influence (conforming because of uncertainty, the wish to be accurate).",
+      "evidence": [
+        "Deutsch and Gerard ( 1955 ) suggested two explanatory processes for the phenomenon of conformity: normative influence, wherein individuals conform in response to social pressure, and informational influence, wherein individuals conform due to cognitive uncertainty. These processes are driven by two primary motivations: the desire for social acceptance and the pursuit of accuracy"
+      ],
+      "checked": "found"
+    },
+    {
+      "id": "R04",
+      "source": "capuano2024",
+      "locator": "Table 1 (Pinel et al. 2010; Aramovich et al. 2012)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Studies in the review found more conformity in public answers than in private ones.",
+      "evidence": [
+        "More conformity in public responses than in private responses."
+      ],
+      "caveat": "Reported for individual studies in the review's table (Pinel et al. 2010, Aramovich et al. 2012), not a pooled estimate.",
+      "checked": "found"
+    },
+    {
+      "id": "R05",
+      "source": "capuano2024",
+      "locator": "Introduction; Table 1 (Pronin et al. 2007)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "People tend to see themselves as less conformist, less susceptible to influence, than their peers.",
+      "evidence": [
+        "Despite individuals occasionally portraying themselves as less conformist than their peers",
+        "Individuals perceive themselves less susceptible to influence than their peers"
+      ],
+      "checked": "found"
+    },
+    {
+      "id": "R06",
+      "source": "capuano2024",
+      "locator": "Discussion",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Whether the majority is unanimous is one of the most important factors in conformity.",
+      "evidence": [
+        "One of the most important factors in conformity is whether the majority is unanimous."
+      ],
+      "caveat": "The review notes only one included article tested a dissenting minority; it is a statement of the field, not a new result.",
+      "checked": "found"
+    },
+    {
+      "id": "R07",
+      "source": "capuano2024",
+      "locator": "Discussion",
+      "kind": "limitation",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "How people can resist majority influence is still unclear in the research.",
+      "evidence": [
+        "while there is some understanding of why individuals conform, strategies for resisting majority influence remain unclear"
+      ],
+      "caveat": "Keeps the video from turning findings into self-help advice.",
+      "checked": "found"
+    },
+    {
+      "id": "R08",
+      "source": "capuano2024",
+      "locator": "Online Conformity (Cinnirella & Green 2007)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "One study found people conformed both face to face and over computer-mediated chat, but significantly less over the computer.",
+      "evidence": [
+        "Results indicated participants conformed to majority influence in both face-to-face and CMC conditions, albeit with significantly lower conformity rates observed in the CMC condition."
+      ],
+      "caveat": "One study of 71 students; the review elsewhere says online rates can parallel offline ones. Mixed evidence: say 'one study'.",
+      "checked": "found"
+    },
+    {
+      "id": "R09",
+      "source": "capuano2024",
+      "locator": "Culture and Conformity",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "A meta-analysis found more conformity in collectivist cultures, but a later cross-country study found no difference; the evidence on culture is mixed.",
+      "evidence": [
+        "Their results showed that conformity appears to be higher in collectivist cultures than in so-called individualist cultures.",
+        "The study demonstrated that there was no difference in conformity among the three samples"
+      ],
+      "checked": "found"
+    },
+    {
+      "id": "A18",
+      "source": "asch1956",
+      "locator": "p. 65 (summary)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Individuals differed markedly: performances ranged from complete independence to complete acquiescence.",
+      "evidence": [
+        "Individuals differed markedly in resistance to the arbitrary judgments of the majority. The performances ranged from complete independence to complete acquiescence."
+      ],
+      "checked": "found",
+      "found_on": [
+        69
+      ]
+    },
+    {
+      "id": "A19",
+      "source": "asch1956",
+      "locator": "p. 8",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Each real participant was interviewed individually right after the experiment.",
+      "evidence": [
+        "An individual interview with the subject followed immediately upon the conclusion of the experiment"
+      ],
+      "checked": "found",
+      "found_on": [
+        9
+      ]
+    },
+    {
+      "id": "P01",
+      "source": "franzen2023",
+      "locator": "References [3]",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Asch's monograph on these experiments was published in 1956.",
+      "evidence": [
+        "Asch Solomon E. (1956): Studies of independence and conformity: I. A minority of one against a unanimous majority."
+      ],
+      "checked": "found",
+      "found_on": [
+        13
+      ]
+    },
+    {
+      "id": "P02",
+      "source": "capuano2024",
+      "locator": "Article metadata",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The systematic review was published in 2024.",
+      "evidence": [
+        "Year: 2024 Volume: 37 Issue: 1"
+      ],
+      "checked": "found"
+    },
+    {
+      "id": "A20",
+      "source": "asch1956",
+      "locator": "p. 35",
+      "kind": "finding",
+      "confidence": "high",
+      "claim": "For most participants the situation involved appreciable tension; some felt the conflict more keenly than others.",
+      "evidence": [
+        "For most it was a situation of appreciable tension, although there were important differences in responsiveness to the majority."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        35
+      ]
+    },
+    {
+      "id": "A21",
+      "source": "asch1956",
+      "locator": "p. 8",
+      "kind": "method",
+      "confidence": "high",
+      "claim": "The experimenter recorded answers without surprise and avoided showing displeasure or pleasure.",
+      "evidence": [
+        "But he refrained from exerting silent pressure, withholding expressions of displeasure or pleasure."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        8
+      ]
+    },
+    {
+      "id": "A22",
+      "source": "asch1956",
+      "locator": "p. 34",
+      "kind": "finding",
+      "confidence": "high",
+      "claim": "Some yielding participants drew a moral afterwards; one said it would teach him to stand up for what he thought was right and that he was a little ashamed.",
+      "evidence": [
+        "This will teach me a lesson to stand up for what I think is right.",
+        "I'm a little ashamed of myself"
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        34
+      ]
+    },
+    {
+      "id": "F10",
+      "source": "franzen2023",
+      "locator": "Section 2.1, p. 3-4",
+      "kind": "context",
+      "confidence": "medium",
+      "claim": "Earlier work (Baron et al., as summarised by Franzen and Mader) found money increased conformity on difficult tasks and decreased it on easy ones; the earlier evidence on incentives was inconclusive.",
+      "evidence": [
+        "monetary incentives increased conformity when the task was difficult and decreased conformity in situations with easy tasks",
+        "the existing evidence on the role of incentives is inconclu"
+      ],
+      "caveat": "Secondary summary of Baron et al. (1996), which had a small sample.",
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "F11",
+      "source": "franzen2023",
+      "locator": "Conclusion p. 12",
+      "kind": "limitation",
+      "confidence": "high",
+      "claim": "The reward was small; whether larger incentives would cut errors further, or eliminate them, is untested.",
+      "evidence": [
+        "Thus, the interesting question remains whether larger incentives reduce the error rate further, or can even lead to the elimination of it."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        12
+      ]
+    },
+    {
+      "id": "R10",
+      "source": "capuano2024",
+      "locator": "Table 1 (Haun & Tomasello 2011)",
+      "kind": "finding",
+      "confidence": "medium",
+      "claim": "Four-year-olds in an Asch-style task with animal pictures conformed on more than a third of trials.",
+      "evidence": [
+        "(4-year-old preschooler) Asch paradigm adapted to children (animal images) Children conform more than a third of trials"
+      ],
+      "status": "verified",
+      "checked": "found"
+    },
+    {
+      "id": "R11",
+      "source": "capuano2024",
+      "locator": "Table 1 (Beckner et al. 2016; Kundu & Cummins 2013)",
+      "kind": "finding",
+      "confidence": "medium",
+      "claim": "Single studies in the review found more conformity to humans than to robots, and a strong conformity effect on moral dilemmas.",
+      "evidence": [
+        "More conformity in the presence of a human than a robot.",
+        "Strong conformity effect on moral dilemmas."
+      ],
+      "caveat": "Individual small studies (78 and 33 students).",
+      "status": "verified",
+      "checked": "found"
+    },
+    {
+      "id": "R12",
+      "source": "capuano2024",
+      "locator": "Table 1 (Kyrlitsias et al. 2020)",
+      "kind": "finding",
+      "confidence": "medium",
+      "claim": "In a virtual-reality version, about 63 per cent of 38 participants conformed to virtual agents.",
+      "evidence": [
+        "Cyprus N = 38 Asch paradigm with virtual reality Conformity has been observed in an IRV environment. 63.16% of participants conform with agents."
+      ],
+      "caveat": "38 participants.",
+      "status": "verified",
+      "checked": "found"
+    }
+  ],
+  "corrections": [
+    {
+      "retelling": "Asch showed that most people are sheep: 75 per cent conformed.",
+      "what_the_papers_say": "76 per cent gave in at least once, but about two thirds of all critical answers were still correct, a quarter never gave in, and people differed widely.",
+      "claims": [
+        "A10",
+        "A11",
+        "A12"
+      ]
+    },
+    {
+      "retelling": "The lines were labelled A, B and C.",
+      "what_the_papers_say": "Asch numbered them 1, 2 and 3 and people called out the number; Franzen and Mader did the same.",
+      "claims": [
+        "A02",
+        "F03"
+      ]
+    },
+    {
+      "retelling": "The participants were Asch's Swarthmore students.",
+      "what_the_papers_say": "123 male students from three institutions; none from Swarthmore.",
+      "claims": [
+        "A06",
+        "A07"
+      ]
+    },
+    {
+      "retelling": "The group made people literally see the lines differently.",
+      "what_the_papers_say": "Asch found no evidence of changed perception and placed the distortion mainly at the level of judgment.",
+      "claims": [
+        "A16"
+      ]
+    },
+    {
+      "retelling": "Answering in private makes conformity disappear.",
+      "what_the_papers_say": "In a small variation (14 people) written answers cut errors to 12.5 per cent, not zero, and Asch could not show a conclusive statistical difference.",
+      "claims": [
+        "A17"
+      ]
+    },
+    {
+      "retelling": "Paying people removes the effect.",
+      "what_the_papers_say": "In Bern, 2021, a small reward lowered errors from 33 to 25 per cent; the pull remained.",
+      "claims": [
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "retelling": "Only weak or insecure people conform.",
+      "what_the_papers_say": "Intelligence, self-esteem and need for approval were not linked to conforming; only openness was, and it needs replication.",
+      "claims": [
+        "F08"
+      ]
+    },
+    {
+      "retelling": "The 2024 paper is a meta-analysis proving conformity is universal.",
+      "what_the_papers_say": "It is a systematic review of 48 articles; it finds conformity across many contexts and says the effect of culture and how to resist it are still unclear.",
+      "claims": [
+        "R01",
+        "R02",
+        "R07",
+        "R09"
+      ]
+    },
+    {
+      "retelling": "The replication was done at ETH Zurich in 2023.",
+      "what_the_papers_say": "University of Bern; run in spring 2021, published 2023.",
+      "claims": [
+        "F02"
+      ]
+    }
+  ],
+  "not_used": [
+    {
+      "what": "The 'true partner' variation (one dissenter cuts conformity sharply)",
+      "why": "Not reported in the 1956 monograph (it is in Asch's 1951/1955 reports); not verified here, so it stays out of the pilot."
+    },
+    {
+      "what": "Brain-imaging accounts of conformity",
+      "why": "None of the three sources covers them; no brain graphics in this episode."
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

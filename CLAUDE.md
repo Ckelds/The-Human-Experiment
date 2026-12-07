@@ -34,10 +34,24 @@ videos, downloaded stock media, paper full texts, personal details. `.gitignore`
 
 ## Voice and writing
 
-Kokoro blend `af_heart:0.6+af_bella:0.4` at 0.92 through `speakable()` (years spoken natively, dashes to commas,
-tested compounds joined, abbreviations and Roman numerals spelled out). Writer rules: contractions, one idea per
-sentence, 6-18 words, no dashes or parentheses in narration, at most two figures per sentence, years as digits,
-foreign currency always with its US-dollar figure (or not at all).
+Kokoro blend `af_sarah:0.6+bf_emma:0.4` at 0.95 (not used by the owner's other channels) through `speakable()`:
+years spoken natively, dashes to commas, tested compounds joined, abbreviations and Roman numerals spelled out,
+SAY_AS plus the script's `pronounce` list; the script's `names` are checked against Whisper (REVIEW.md).
+
+Paste this block into every writer prompt (scripts written in the session follow it too):
+
+```
+VOICE & DELIVERY: contractions, plain words, active verbs; one idea per sentence, mostly 6-18 words, varied; a full
+stop is a beat, a comma a breath; no dashes, parentheses or semicolons in narration; words as said ("versus", "the
+US", "World War Two"); at most two figures per sentence; years as digits; caps add no emphasis.
+MONEY: any non-USD amount gets its US-dollar figure from code or a cited source in the same sentence, or a
+comparison instead; never estimate.
+NAMES: official spelling in the script; every non-English name in `pronounce` with a respelling without hyphens.
+STORY: one question, asked in the first sentence and answered before the end; a shape with causal links; concrete
+beats; every line names what is on screen; end on the answer (a Short loops to its first line).
+EVIDENCE: every sentence cites ledger claims; report findings and their limits; no advice, no diagnosis, no
+universal claims from narrow samples, no correlation as causation.
+```
 
 ## Commands
 

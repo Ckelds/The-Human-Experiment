@@ -36,8 +36,8 @@ from .config import ROOT, VIDEO_DIR, read_json, write_json
 EPISODES = ROOT / "episodes"
 OUT = ROOT / "out"
 FPS = 30
-# The channel narrator: a blend of two of Kokoro's best-rated voices (its own sound, not another channel's).
-VOICE = {"voice": "af_heart:0.6+af_bella:0.4", "speed": 0.92}
+# Not used by any of the owner's other channels (studio voice register); measured on the rule-6 clip: Whisper 96-100%.
+VOICE = {"voice": "af_sarah:0.6+bf_emma:0.4", "speed": 0.95}
 CHAPTER_WORDS = "ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN".split()
 SCENE_GAP = 0.28
 CHAPTER_GAP = 0.85
@@ -45,6 +45,7 @@ LEAD = 0.12
 MUSIC_LEVEL = 0.20
 MUSIC_SOLO = 0.5
 MUSIC_ASSET = "music_original_bed"
+SHORT_HOLD_BLOCKS_FROM = dt.date(2026, 12, 14)  # first week: Short holds over 5 s are flagged, not blocking
 SHOT_TYPES = {"lines", "room", "grid", "bars", "stat", "paper", "split", "duo", "myth", "timeline", "words", "question",
               "title", "end"}
 DIAGRAMS = {"lines", "room"}          # drawings of an experiment: always tagged "Illustration" on screen
@@ -191,6 +192,9 @@ def check(slug: str, script_name: str, *, refresh: bool = False) -> tuple[list[s
     for k in ("title", "youtube_title", "description_intro"):
         if not script.get(k):
             problems.append(f"script has no `{k}`")
+    first = next((sc for sc in scenes(script) if sc.get("narration")), {})
+    if "?" not in first.get("narration", ""):
+        problems.append("the hook (first narrated scene) must ask the video's question")
     for i, sc in enumerate(scenes(script)):
         where = f"scene {i} (chapter {sc['chapter']})"
         if not sc.get("narration") and not sc.get("seconds"):
@@ -285,7 +289,26 @@ def voice(job: Path, script: dict) -> dict:
                 inside = False
             w["text"] = t.replace("*", "")
     timings["seg_scene"] = seg_scene
+    timings["names"] = name_check(script, segs, timings)
     return timings
+
+
+def name_check(script: dict, segs: list[dict], timings: dict) -> list[str]:
+    """Owner rule: names said right. A name (the script's `names` and `pronounce`, the shared SAY_AS list) that
+    Whisper heard neither as written nor as its respelling goes into REVIEW.md as "check pronunciation"."""
+    from . import tts
+    say = {**tts.SAY_AS, **script.get("pronounce", {})}
+    names = set(say) | set(script.get("names", []))
+    norm = lambda x: re.sub(r"[^a-z]", "", x.lower())
+    out = []
+    for k, seg in enumerate(segs):
+        heard = norm(timings["segments"][k].get("heard", ""))
+        for name in sorted(names):
+            if re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", plain(seg["narration"]), re.I) and heard \
+                    and norm(name) not in heard and norm(say.get(name, name)) not in heard:
+                out.append(f"check pronunciation: {name!r} at {_ts(timings['segments'][k]['start'])} "
+                           f"(Whisper heard {timings['segments'][k].get('heard', '')[:70]!r})")
+    return out
 
 
 def timeline(script: dict, timings: dict, end_extra: float = 0.0) -> list[dict]:
@@ -528,10 +551,13 @@ def quality(script: dict, props: dict, *, vertical: bool) -> list[str]:
         staged = (sh.get("stagger", 0) >= 1 or len(sh.get("delays", [])) > 1 and max(sh["delays"]) >= 1.5
                   or sh.get("rightAt", 99) < b - a - 1 or ty == "duo")
         if ty != "end" and b - a > hold * (2 if staged else 1) + 0.25:
-            out.append(("hold", f"{ty} card stays {b - a:.1f} s at {_ts(a)} (max {hold:.0f} s): split it"))
+            # owner rule: 5 s holds on Shorts are only flagged (REVIEW.md) during the first week, not blocking
+            rule = "hold-flag" if vertical and dt.date.today() < SHORT_HOLD_BLOCKS_FROM else "hold"
+            out.append((rule, f"{ty} card stays {b - a:.1f} s at {_ts(a)} (max {hold:.0f} s): split it"))
+    strip = lambda sh: {k: v for k, v in sh.items() if k not in ("start", "end", "at", "source", "label")}
     for (t1, a1, _, s1), (t2, a2, _, s2) in zip(placed, placed[1:]):
-        if t1 == t2 and t1 in ("stat", "question", "title", "end") and s1.get("value") == s2.get("value"):
-            out.append(("repeat", f"two {t1} cards in a row at {_ts(a2)}"))
+        if strip(s1) == strip(s2):
+            out.append(("repeat", f"the same {t1} visual twice in a row at {_ts(a2)}"))
     edges = [(0.0, 0.0)] + sorted((w["start"], w["end"]) for w in words) + [(total, total)]
     for (_, g0), (g1, _) in zip(edges, edges[1:]):
         if g1 - g0 > 6.0 and not any(ty == "end" for ty, a, b, _ in placed if a < g1 and b > g0):
@@ -550,6 +576,11 @@ def quality(script: dict, props: dict, *, vertical: bool) -> list[str]:
     if len(title) > 70:
         out.append(("title", f"title is {len(title)} characters"))
     return [f"quality ({r}): {msg}" for r, msg in out if r not in waived]
+
+
+def flags(q: list[str]) -> tuple[list[str], list[str]]:
+    """(blocking, review marks): hold-flag findings are marks only."""
+    return [x for x in q if "(hold-flag)" not in x], [x for x in q if "(hold-flag)" in x]
 
 
 # ------------------------------------------------------------------ description and review package
@@ -638,6 +669,23 @@ def review_md(script: dict, led: dict, props: dict, problems: list[str], warning
     return "\n".join(lines) + "\n"
 
 
+def manifest(script: dict, props: dict, rights: list[dict]) -> list[dict]:
+    """The guide's minimum scene record, one per shot, as rendered."""
+    status = {r["id"]: r["status"] for r in rights}
+    out = []
+    for i, (sc, ps) in enumerate(zip(scenes(script), props["scenes"])):
+        for k, sh in enumerate(ps["shots"]):
+            assets = [sh["asset"]] if sh.get("asset") else []
+            out.append({"scene_id": f"s{i:02d}.{k}", "start_ms": int(sh["start"] * 1000), "end_ms": int(sh["end"] * 1000),
+                        "narration": plain(sc.get("narration", "")) if k == 0 else "", "claim_ids": sc.get("claims", []),
+                        "visual_purpose": sh["type"], "asset_ids": assets, "generation_prompt": None,
+                        "disclosure_label": sh.get("label"), "source_chip": sh.get("source"),
+                        "crop": None, "animation": "code (video/src/hx)", "transition": "dip 0.4 s",
+                        "caption_cues": sum(1 for c in props["captions"] if sh["start"] <= c["start"] < sh["end"]),
+                        "music_id": MUSIC_ASSET, "rights_status": {a: status.get(a, "missing") for a in assets} or "no external asset"})
+    return out
+
+
 # ------------------------------------------------------------------ the whole run
 
 def _sha(path: Path) -> str:
@@ -663,6 +711,7 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
     end_extra = float(last.get("seconds", 0)) if not last.get("narration") else 0.0
     tl = timeline(script, timings, end_extra)
     duration = timings["duration"] + end_extra
+    warnings += timings.get("names", [])
     write_json(job / "timeline.json", {"inputs": {"script": _sha(episode_dir(slug) / script_name),
                                                   "ledger": _sha(episode_dir(slug) / "ledger.json"),
                                                   "voice": _sha(job / "voice.wav")}, "scenes": tl})
@@ -678,6 +727,8 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
         print("\n".join(q) or "quality gate: nothing to fix")
         print(f"duration {duration:.1f} s; props in {job / 'props.json'}")
         return job / "props.json"
+    q, marks = flags(q)
+    warnings += marks
     problems += q
     _, music_sha = mix(job, script, tl, duration, vertical=vertical)
     comp, size = ("HXShort", (1080, 1920)) if vertical else ("HXLong", (1920, 1080))
@@ -696,6 +747,7 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
             a["evidence"] = a.get("source_page", "")
         rights.append(a)
     write_json(job / "rights.json", rights)
+    write_json(job / "scenes.json", manifest(script, props, rights))
     write_json(job / "metadata.json", {"title": script["youtube_title"], "tags": script.get("tags", []),
                                        "description_file": "description.txt", "privacy": "private",
                                        "made_for_kids": False, "synthetic_media": True, "duration": round(duration, 2)})

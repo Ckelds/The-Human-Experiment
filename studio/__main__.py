@@ -3,6 +3,7 @@
   python -m studio research-check <slug>                  confirm every claim's evidence in its paper's full text
   python -m studio check <slug> --script short.json        claims, numbers, rights, labels (blocks rendering)
   python -m studio make <slug> --script short.json [--dry] [--skip-voice] [--refresh]
+  python -m studio review <slug> --script NAME [--findings f.json]   combined post-render review into REVIEW.md
   python -m studio archive list | approve <id> "<why>" | block <id> "<why>"
   python -m studio auth youtube                            once, on the owner's computer
   python -m studio channel setup|whoami
@@ -25,6 +26,8 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("make"); p.add_argument("slug"); p.add_argument("--script", required=True)
     p.add_argument("--skip-voice", action="store_true"); p.add_argument("--refresh", action="store_true")
     p.add_argument("--dry", action="store_true", help="voice + quality gate only, no render")
+    p = sub.add_parser("review"); p.add_argument("slug"); p.add_argument("--script", required=True)
+    p.add_argument("--findings")
     p = sub.add_parser("archive"); p.add_argument("action", choices=["list", "approve", "block"])
     p.add_argument("id", nargs="?"); p.add_argument("why", nargs="?")
     p = sub.add_parser("auth"); p.add_argument("service", choices=["youtube"])
@@ -69,6 +72,11 @@ def main(argv: list[str] | None = None) -> None:
         if not a.id or not a.why:
             raise SystemExit("approve/block need an id and a reason")
         archive.set_status(a.id, "approved" if a.action == "approve" else "blocked", a.why)
+        return
+    if a.cmd == "review":
+        from . import review
+        f = review.run(a.slug, a.script, a.findings)
+        print(f"{len(f)} findings, {sum(x['severity'] == 'high' and x.get('status') != 'fixed' for x in f)} high open")
         return
     if a.cmd == "make":
         print(hx.make(a.slug, a.script, refresh=a.refresh, skip_voice=a.skip_voice, dry=a.dry))

@@ -3,8 +3,7 @@
 - "api": the Anthropic Python SDK (needs ANTHROPIC_API_KEY or `ant auth login`).
   Use this for unattended runs (cron, GitHub Actions).
 - "cli": headless Claude Code (`claude -p --json-schema`), which runs on a Claude
-  subscription. GitHub Actions uses it when the CLAUDE_CODE_OAUTH_TOKEN secret is set
-  (owner's choice, December 2026: everything on the Claude Max subscription).
+  subscription. Handy while developing on your own machine.
 - "auto": api if credentials are configured, otherwise cli.
 
 Both return a dict validated against the given JSON schema.
@@ -16,6 +15,7 @@ import os
 import re
 import shutil
 import subprocess
+from pathlib import Path
 
 
 class LLMError(RuntimeError):
@@ -43,13 +43,14 @@ def resolve_backend(backend: str) -> str:
 
 
 def structured(*, system: str, prompt: str, schema: dict, model: str, backend: str = "auto",
-               effort: str = "medium", web: bool = False) -> dict:
-    """web=True lets Claude search and read web pages before answering (research steps)."""
+               effort: str = "medium", web: bool = False, images: list | None = None) -> dict:
+    """web=True lets Claude search and read web pages before answering (research steps). images: JPEG/PNG paths
+    Claude looks at with the prompt (contact sheets)."""
     backend = resolve_backend(backend)
     if backend == "api":
-        return _via_api(system, prompt, schema, model, effort, web)
+        return _via_api(system, prompt, schema, model, effort, web, images)
     if backend == "cli":
-        return _via_cli(system, prompt, schema, model, web, effort)
+        return _via_cli(system, prompt, schema, model, web, effort, images)
     raise LLMError(f"Unknown backend {backend}")
 
 
@@ -57,7 +58,28 @@ WEB_TOOLS = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 4
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 40}]
 
 
-def _via_api(system: str, prompt: str, schema: dict, model: str, effort: str, web: bool = False) -> dict:
+# Token use of this run, per model (printed per call and saved in status.json), to see what a video costs.
+USAGE: dict[str, dict[str, int]] = {}
+
+
+def _count(model: str, response) -> None:
+    u = getattr(response, "usage", None)
+    if not u:
+        return
+    stu = getattr(u, "server_tool_use", None)
+    row = {"input": u.input_tokens or 0, "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+           "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0, "output": u.output_tokens or 0,
+           "web_searches": getattr(stu, "web_search_requests", 0) or 0 if stu else 0,
+           "web_fetches": getattr(stu, "web_fetch_requests", 0) or 0 if stu else 0, "calls": 1}
+    tot = USAGE.setdefault(model, {k: 0 for k in row})
+    for k, v in row.items():
+        tot[k] = tot.get(k, 0) + v
+    print(f"    [{model}] in {row['input']:,} (cache read {row['cache_read']:,}), out {row['output']:,}, "
+          f"searches {row['web_searches']}, fetches {row['web_fetches']}")
+
+
+def _via_api(system: str, prompt: str, schema: dict, model: str, effort: str, web: bool = False,
+             images: list | None = None) -> dict:
     import anthropic
 
     raw = os.environ.get("ANTHROPIC_API_KEY") or ""
@@ -74,7 +96,13 @@ def _via_api(system: str, prompt: str, schema: dict, model: str, effort: str, we
             f"{'a letter' if key[:1].isalpha() else 'a digit' if key[:1].isdigit() else 'a symbol'}. "
             "Create a key at console.anthropic.com > API keys and paste only the key into the GitHub secret.")
     client = anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic()
-    messages = [{"role": "user", "content": prompt}]
+    content = prompt
+    if images:
+        import base64
+        content = [{"type": "image", "source": {"type": "base64", "data": base64.b64encode(Path(im).read_bytes()).decode(),
+                                                "media_type": "image/png" if str(im).endswith(".png") else "image/jpeg"}}
+                   for im in images] + [{"type": "text", "text": prompt}]
+    messages = [{"role": "user", "content": content}]
     kwargs = dict(
         model=model,
         max_tokens=64000 if web else 16000,
@@ -95,6 +123,7 @@ def _via_api(system: str, prompt: str, schema: dict, model: str, effort: str, we
             else:
                 with client.messages.stream(messages=messages, **kwargs) as stream:
                     response = stream.get_final_message()
+            _count(model, response)
             if response.stop_reason != "pause_turn":
                 break
             messages = [messages[0], {"role": "assistant", "content": response.content}]
@@ -120,7 +149,9 @@ def _via_api(system: str, prompt: str, schema: dict, model: str, effort: str, we
 _CLI_ALIASES = {"claude-opus-5-5": "opus", "claude-sonnet-5-5": "sonnet", "claude-haiku-5-5": "haiku"}
 
 
-def _via_cli(system: str, prompt: str, schema: dict, model: str, web: bool = False, effort: str = "medium") -> dict:
+def _via_cli(system: str, prompt: str, schema: dict, model: str, web: bool = False, effort: str = "medium",
+            images: list | None = None) -> dict:
+    tools = "WebSearch,WebFetch" if web else "Read" if images else ""
     cmd = [
         "claude", "-p",
         "--effort", effort,
@@ -128,8 +159,8 @@ def _via_cli(system: str, prompt: str, schema: dict, model: str, web: bool = Fal
         "--json-schema", json.dumps(schema),
         "--model", _CLI_ALIASES.get(model, model),
         "--system-prompt", system,
-        "--tools", "WebSearch,WebFetch" if web else "",
-        *(["--allowedTools", "WebSearch,WebFetch"] if web else []),
+        "--tools", tools,
+        *(["--allowedTools", tools] if tools else []),
         "--strict-mcp-config",
         "--no-session-persistence",
     ]
@@ -137,6 +168,13 @@ def _via_cli(system: str, prompt: str, schema: dict, model: str, web: bool = Fal
     # run outside the repo so the repo's CLAUDE.md, settings and plugins are not loaded into the call
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
+        if images:  # the CLI reads the images itself, from copies in its working folder
+            import shutil
+            names = []
+            for k, im in enumerate(images):
+                names.append(f"image{k + 1}{Path(im).suffix}")
+                shutil.copy(im, Path(tmp) / names[-1])
+            prompt = f"First look at these images with the Read tool: {', '.join(names)}.\n\n{prompt}"
         proc = subprocess.run(cmd, capture_output=True, text=True, input=prompt, cwd=tmp,
                               timeout=3600 if web else 900)
     if proc.returncode != 0:

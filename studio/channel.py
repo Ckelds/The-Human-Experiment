@@ -68,6 +68,8 @@ def upload(slug: str, script_name: str) -> str:
     video = next(job.glob(f"{slug}*.mp4"), None)
     if not video:
         raise SystemExit(f"No rendered video in {job}. Run `python -m studio make {slug} --script {script_name}`.")
+    if not (job / "review.json").exists():
+        raise SystemExit(f"No combined review yet: run `python -m studio review {slug} --script {script_name}`.")
     review = (job / "REVIEW.md").read_text()
     if "blocking:" in review:
         raise SystemExit(f"{job}/REVIEW.md lists blocking points (a draft made with --allow-review?). Render again.")

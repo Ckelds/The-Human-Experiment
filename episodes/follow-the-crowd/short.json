@@ -442,6 +442,51 @@
      ]
     },
     {
+     "narration": "Think of a meeting where everyone backs a plan you're unsure about. Staying quiet can feel easier than disagreeing. And sometimes the group really does know something you don't.",
+     "claims": [
+      "R03"
+     ],
+     "shots": [
+      {
+       "type": "room",
+       "n": 6,
+       "subject": 4,
+       "answer": "Yes",
+       "upto": 4,
+       "step": 0.3,
+       "delay": 0.6,
+       "showQuestion": true,
+       "label": "Illustration · an everyday example",
+       "caption": "An everyday version."
+      },
+      {
+       "type": "words",
+       "text": [
+        "Staying quiet",
+        "can feel *easier*."
+       ],
+       "delays": [
+        0,
+        0.7
+       ],
+       "color": "violet",
+       "at": "staying"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Pressure,",
+        "or *information*?"
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "at": "sometimes"
+      }
+     ]
+    },
+    {
      "narration": "Asch heard both. Some decided, I am wrong, they are right. Others simply couldn't stand looking different.",
      "claims": [
       "A14",
@@ -578,5 +623,13 @@
     }
    ]
   }
+ ],
+ "pronounce": {
+  "Asch": "Ash"
+ },
+ "names": [
+  "Asch",
+  "Swarthmore",
+  "Bern"
  ]
 }

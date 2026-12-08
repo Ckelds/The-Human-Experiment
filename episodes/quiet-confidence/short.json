@@ -533,14 +533,16 @@
       "left": {
        "name": "Sam",
        "says": "I'm great at this.",
-       "color": "violet"
+       "color": "violet",
+       "at": 0
       },
       "right": {
        "name": "Alex",
        "cues": [
         "answers *first*",
         "calm and sure"
-       ]
+       ],
+       "at": 0
       },
       "source": ""
      }

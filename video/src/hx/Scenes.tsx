@@ -477,8 +477,8 @@ export const Pair: React.FC<SceneProps> = ({ shot, t }) => {
   const colW = v ? (width - 140) / 2 : Math.min(640, width * 0.32);
   const gap = v ? 40 : 120;
   const left0 = (width - (2 * colW + gap)) / 2;
-  const top = v ? 300 : height * 0.14;
-  const s = v ? 150 : 170;
+  const top = v ? 330 : height * 0.14;
+  const s = v ? 230 : 170;
   return (
     <AbsoluteFill>
       {sides.map((sd, i) => {
@@ -493,15 +493,15 @@ export const Pair: React.FC<SceneProps> = ({ shot, t }) => {
                 borderRadius: "50%", border: `5px solid ${col}`, opacity: chosen, transform: `scale(${0.9 + 0.1 * chosen})` }} />
               <Person x={colW / 2} y={s * 0.3} s={s * 0.8} color={col} o={1} />
             </div>
-            <div style={{ textAlign: "center", fontFamily: F.head, fontWeight: 700, fontSize: v ? 48 : 46, color: C.white, marginTop: 6 }}>{sd.name}</div>
+            <div style={{ textAlign: "center", fontFamily: F.head, fontWeight: 700, fontSize: v ? 54 : 46, color: C.white, marginTop: 6 }}>{sd.name}</div>
             {sd.says ? (
               <div style={{ margin: "18px auto 0", maxWidth: colW, background: C.panel, border: `2px solid ${col}`, borderRadius: 20,
-                padding: v ? "16px 20px" : "16px 24px", textAlign: "center", fontFamily: F.ui, fontWeight: 700, fontSize: v ? 36 : 36,
+                padding: v ? "16px 20px" : "16px 24px", textAlign: "center", fontFamily: F.ui, fontWeight: 700, fontSize: v ? 40 : 36,
                 color: C.white, opacity: fade(t, d + 0.4), transform: `translateY(${rise(t, d + 0.4)}px)` }}>“{sd.says}”</div>
             ) : null}
             {(sd.cues ?? []).map((c, k) => (
               <div key={k} style={{ margin: "12px auto 0", width: "fit-content", padding: "8px 18px", borderRadius: 999, border: `1px solid ${C.line}`,
-                background: "rgba(24,33,46,0.9)", fontFamily: F.ui, fontWeight: 500, fontSize: v ? 32 : 30, color: C.dim,
+                background: "rgba(24,33,46,0.9)", fontFamily: F.ui, fontWeight: 500, fontSize: v ? 38 : 30, color: C.dim,
                 opacity: fade(t, d + 0.5 + k * 0.3) }}><Txt s={c} color={C.dim} accent={col} /></div>
             ))}
             {sd.conf !== undefined ? (

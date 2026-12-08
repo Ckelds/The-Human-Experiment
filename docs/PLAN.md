@@ -20,7 +20,7 @@ alignment, rights register, render, review); everything channel-specific lives i
 | Pipeline (fork of the shared pipeline, adapted) | built: claim ledger, fail-closed rights register, deterministic timeline, scene manifest, Remotion look, combined review, review package |
 | Pilot research ledger "Why Humans Follow the Crowd" | 47 claims; every evidence passage found in the full text of the three papers |
 | Pilot 1 Short (1080x1920, 30 fps) and documentary (1920x1080, 30 fps) | rendered and approved by the owner; not uploaded, not committed |
-| Pilot 2 "The Psychology of Quiet Confidence" | ledger of 31 claims from five sources; Short and documentary scripted with three new scene types (pair, pose, verdict) for a distinct treatment |
+| Pilot 2 "The Psychology of Quiet Confidence" | ledger of 30 claims from five sources; Short and documentary scripted with three new scene types (pair, pose, verdict) for a distinct treatment |
 | YouTube channel, OAuth client | not started: the owner creates them; uploads stay private until approved |
 
 ## 2. Channel split and topic register (owner decision, binding)

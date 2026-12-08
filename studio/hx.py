@@ -266,7 +266,8 @@ def voice(job: Path, script: dict) -> dict:
     segs, seg_scene = [], []
     for i, sc in enumerate(flat):
         if sc.get("narration"):
-            segs.append({"narration": sc["narration"], "kind": "scene", **({"speed": sc["speed"]} if sc.get("speed") else {})})
+            speed = sc.get("speed") or script.get("speed")  # a whole script may run slower (documentaries)
+            segs.append({"narration": sc["narration"], "kind": "scene", **({"speed": speed} if speed else {})})
             seg_scene.append(i)
     for k, i in enumerate(seg_scene):
         nxt = seg_scene[k + 1] if k + 1 < len(seg_scene) else len(flat)

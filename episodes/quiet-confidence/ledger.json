@@ -6,10 +6,10 @@
   "rules": "As in every episode: each sentence the video says or shows cites claim ids here; evidence passages are found in the cached full text by research-check; texts are never committed.",
   "sources": {
     "carney2016": {
-      "citation": "Carney, D. R. (2016). My position on \"Power Poses\". Statement posted on the author's faculty website, University of California, Berkeley, regarding Carney, Cuddy & Yap (2010), Psychological Science, 21(10), 1363-1368.",
-      "short": "Carney (2016)",
+      "citation": "Carney, D. R. (n.d.). My position on \"Power Poses\". Statement posted on the author's faculty website, University of California, Berkeley, regarding Carney, Cuddy & Yap (2010), Psychological Science, 21(10), 1363-1368.",
+      "short": "Carney (statement)",
       "authors": "Dana R. Carney",
-      "year": "2016",
+      "year": "undated",
       "title": "My position on \"Power Poses\"",
       "journal": "statement by the original study's first author",
       "doi": "10.1177/0956797610383437",
@@ -21,7 +21,8 @@
       "fulltext_url": "https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf",
       "licence": "author's statement: cite and quote briefly",
       "retrieved": "2026-12-08",
-      "text": "cache/sources/carney2016.json"
+      "text": "cache/sources/carney2016.json",
+      "date_note": "The statement carries no date; it is not dated in the video."
     },
     "ranehill2015": {
       "citation": "Ranehill, E., Dreber, A., Johannesson, M., Leiberg, S., Sul, S., & Weber, R. A. (2015). Assessing the robustness of power posing: No effect on hormones and risk tolerance in a large sample of men and women. Psychological Science, 26(5), 653-656.",
@@ -152,7 +153,7 @@
       "kind": "finding",
       "status": "verified",
       "confidence": "high",
-      "claim": "In 2016 the first author of the 2010 study wrote that she does not believe power pose effects are real.",
+      "claim": "Later, the first author of the 2010 study wrote that she does not believe power pose effects are real.",
       "evidence": [
         "I do not believe that \"power pose\" effects are real.",
         "The evidence against the existence of power poses is undeniable."
@@ -445,6 +446,174 @@
       "checked": "found",
       "found_on": [
         1
+      ]
+    },
+    {
+      "id": "K03",
+      "source": "kennedy2013",
+      "locator": "Abstract",
+      "kind": "limitation",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The earlier status findings came from settings where people's real abilities were unlikely to be discovered.",
+      "evidence": [
+        "those initial findings were observed in contexts where indi- viduals' actual abilities were unlikely to be discovered by others."
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "A07",
+      "source": "anderson2012",
+      "locator": "Study 3, p. 20",
+      "kind": "method",
+      "confidence": "high",
+      "claim": "Study 3 created overconfidence experimentally, with specific false feedback about a task, partly because confident people rarely boast directly.",
+      "evidence": [
+        "studies suggest that confident individuals rarely directly boast about themselves",
+        "we thus provided more specific feedback about abilities on a specific task to influence overconfidence only."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        22
+      ]
+    },
+    {
+      "id": "A08",
+      "source": "anderson2012",
+      "locator": "Study 6, p. 40",
+      "kind": "method",
+      "confidence": "high",
+      "claim": "Study 6 had people imagine working for a prestigious company and wanting to move up, then asked how they ranked on business-related skills.",
+      "evidence": [
+        "asks participants to imagine working for a prestigious company and aspiring to move up the hierarchy",
+        "We then asked participants their self-perceived percentile ranking on a host of dimensions related to attaining status in a business context."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        42
+      ]
+    },
+    {
+      "id": "K04",
+      "source": "kennedy2013",
+      "locator": "Study 3; General discussion",
+      "kind": "finding",
+      "confidence": "high",
+      "claim": "Even when people grossly overestimated themselves, believing they beat most others while actually below average, the status effect held.",
+      "evidence": [
+        "grossly overesti- mated their task performance, ostensibly believing they were better than the vast majority of others when they actually were be- low average.",
+        "Study 3 replicated the effects of overconfidence on status even when individuals were more se- verely overconfidence."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        10
+      ]
+    },
+    {
+      "id": "T06",
+      "source": "tenney2019",
+      "locator": "General Discussion",
+      "kind": "finding",
+      "confidence": "high",
+      "claim": "When the overconfident later denied being overconfident, the denial sounded more believable from people who had shown confidence nonverbally.",
+      "evidence": [
+        "overt denials of overconfidence from a person who expressed confidence nonverbally were in fact more plausible than denials of overconfidence from a person who expressed confidence verbally."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        32
+      ]
+    },
+    {
+      "id": "C03",
+      "source": "carney2016",
+      "locator": "pp. 1-2",
+      "kind": "method",
+      "confidence": "high",
+      "claim": "She also wrote that subjects were run in chunks with the effect checked along the way, that the experimenters knew the hypothesis, and that a 'win' in the risk task may itself have raised testosterone.",
+      "evidence": [
+        "We ran subjects in chunks and checked the effect along the way.",
+        "The experimenters who ran the main experiment (the experiment with the hormones) knew the hypothesis.",
+        "Research shows that winning increases testosterone"
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "P06",
+      "source": "ranehill2015",
+      "locator": "pp. 1-2",
+      "kind": "method",
+      "confidence": "high",
+      "claim": "The replication also added tasks: risk taking over losses, six choices per risk task instead of one, and a choice whether to compete.",
+      "evidence": [
+        "we also studied two more behavioral tasks (risk taking in the loss domain and willingness to compete).",
+        "Each risk task con- sisted of six binary choices between the safe and the risky option (Carney et al. used one such choice in the gain domain only)."
+      ],
+      "status": "verified",
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "P07",
+      "source": "ranehill2015",
+      "locator": "p. 1",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The replication had more than a 95 per cent chance of detecting an effect as large as the original one.",
+      "evidence": [
+        "Our statistical power to detect an effect of the mag- nitude reported by Carney et al. was more than 95%"
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "T07",
+      "source": "tenney2019",
+      "locator": "Experiment 1A, p. 14",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The sample size was fixed in advance (preregistered at 442) and no participants were excluded.",
+      "evidence": [
+        "We had preregistered a sample size of 442.",
+        "We excluded no participants."
+      ],
+      "checked": "found",
+      "found_on": [
+        15
+      ]
+    },
+    {
+      "id": "A09",
+      "source": "anderson2012",
+      "locator": "Study 1, p. 11",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Participants were never told how well they had actually done on the map test.",
+      "evidence": [
+        "Participants were never told their actual performance on the test."
+      ],
+      "checked": "found",
+      "found_on": [
+        13
       ]
     }
   ],

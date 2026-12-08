@@ -1,0 +1,1346 @@
+{
+ "format": "long",
+ "title": "The Psychology of Quiet Confidence",
+ "youtube_title": "The Psychology of Quiet Confidence: What the Research Shows",
+ "angle": "Confidence can't be posed into the body, as the power-pose replication showed, but people read quiet signals of confidence and reward them, and the studies explain why nonverbal confidence survives being wrong while spoken boasts do not.",
+ "description_intro": "Is quiet confidence real, or just better at hiding? We follow one famous study that failed to replicate, its first author's public change of mind, and a line of research on how groups reward confidence, including what happens when the truth comes out.",
+ "tags": [
+  "quiet confidence",
+  "power posing",
+  "overconfidence",
+  "body language",
+  "social status",
+  "replication crisis",
+  "psychology documentary"
+ ],
+ "hashtags": [
+  "#psychology",
+  "#confidence",
+  "#socialpsychology"
+ ],
+ "corrections_note": "What this video corrects: power posing did not change hormones or risk taking in a 200-person replication, and the original first author no longer believes the effects are real; overconfident people in these studies did not brag; and quiet confidence was found to be harder to catch, not more accurate.",
+ "music_seed": 37,
+ "pronounce": {},
+ "names": [
+  "Carney",
+  "Ranehill"
+ ],
+ "chapters": [
+  {
+   "title": "",
+   "scenes": [
+    {
+     "narration": "Two people want to work with you. One says, I'm great at this. The other doesn't say anything about it. She just answers first, calm and sure. Who do you trust?",
+     "claims": [
+      "T01",
+      "A03"
+     ],
+     "shots": [
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "Sam",
+        "says": "I'm great at this.",
+        "color": "violet"
+       },
+       "right": {
+        "name": "Alex",
+        "cues": [
+         "answers *first*",
+         "calm and sure"
+        ],
+        "at": 3.4
+       },
+       "source": ""
+      },
+      {
+       "type": "question",
+       "text": "Who do you *trust*?",
+       "at": "who"
+      }
+     ]
+    },
+    {
+     "narration": "And if you're the unsure one, can you make yourself confident? A whole industry says yes. Stand like a superhero, and your body will do the rest.",
+     "claims": [
+      "P01"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "Can you *make* yourself confident?"
+      },
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "The *power pose*"
+        }
+       ],
+       "at": "stand"
+      }
+     ]
+    },
+    {
+     "narration": "To find out, we read five sources. A famous study, the replication that tested it, its first author's own verdict, and a line of research on how groups reward confidence, even when it's wrong.",
+     "claims": [
+      "P04",
+      "P05",
+      "C01",
+      "A01",
+      "K01",
+      "T02"
+     ],
+     "computed": {
+      "2010": "Carney, Cuddy & Yap (P04)",
+      "2012": "Anderson et al. (ledger source)",
+      "2013": "Kennedy et al. (ledger source)",
+      "2019": "Tenney et al. (ledger source)"
+     },
+     "visual": {
+      "type": "timeline",
+      "items": [
+       {
+        "year": "2010",
+        "text": "The power pose study"
+       },
+       {
+        "year": "2012",
+        "text": "Confidence and status"
+       },
+       {
+        "year": "2015",
+        "text": "The replication"
+       },
+       {
+        "year": "2019",
+        "text": "When the truth comes out"
+       }
+      ],
+      "delays": [
+       0.4,
+       4.2,
+       2.4,
+       6.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "The pose",
+   "scenes": [
+    {
+     "narration": "The idea goes back to a 2010 study by Dana Carney and two colleagues. Forty-two people held either an expansive, high power pose, or a closed, low power one.",
+     "claims": [
+      "P04",
+      "P01"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "High power"
+        },
+        {
+         "pose": "closed",
+         "label": "Low power",
+         "color": "violet"
+        }
+       ],
+       "stagger": 1.4,
+       "at": "forty"
+      }
+     ]
+    },
+    {
+     "narration": "The paper reported changes in testosterone and cortisol, in financial risk taking, and in how powerful people felt. It became one of the best known findings in psychology.",
+     "claims": [
+      "P01",
+      "P04",
+      "P02",
+      "P05"
+     ],
+     "no_claim_part": "'best known' is framing, not a measured claim",
+     "visual": {
+      "type": "verdict",
+      "left": "2010 · 42 people",
+      "right": "Reported",
+      "rows": [
+       {
+        "text": "Testosterone",
+        "result": "Changed",
+        "ok": true,
+        "at": 1.0
+       },
+       {
+        "text": "Cortisol",
+        "result": "Changed",
+        "ok": true,
+        "at": 1.6
+       },
+       {
+        "text": "Risk taking",
+        "result": "Changed",
+        "ok": true,
+        "at": 2.8
+       },
+       {
+        "text": "Feeling *powerful*",
+        "result": "Changed",
+        "ok": true,
+        "at": 4.0
+       }
+      ]
+     }
+    },
+    {
+     "narration": "Then, in 2015, a team led by Eva Ranehill tested it again. They used 200 people, nearly five times as many. The experimenter didn't know who held which pose, and people held each pose for three minutes instead of one.",
+     "claims": [
+      "P02",
+      "P05"
+     ],
+     "computed": {
+      "5": "200 / 42 = 4.8, 'nearly five times'"
+     },
+     "shots": [
+      {
+       "type": "paper",
+       "source_id": "ranehill2015",
+       "tag": "Replication",
+       "rows": [
+        "*200* people",
+        "Experimenter *blind* to the pose",
+        "Each pose held 3 minutes"
+       ],
+       "delays": [
+        0.9,
+        3.8,
+        6.0
+       ]
+      }
+     ]
+    },
+    {
+     "narration": "That size matters. With 200 people, the study had more than a 95% chance of catching an effect as big as the one first reported. If the original effect was real, they should have seen it.",
+     "claims": [
+      "P07",
+      "P02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "That size *matters*."
+       ],
+       "delays": [
+        0
+       ]
+      },
+      {
+       "type": "stat",
+       "value": 95,
+       "prefix": ">",
+       "line": "chance of detecting the *original* effect",
+       "sub": "with 200 participants",
+       "at": "more"
+      },
+      {
+       "type": "words",
+       "text": [
+        "If the effect was real,",
+        "they should have *seen it*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ],
+       "at": "if"
+      }
+     ]
+    },
+    {
+     "narration": "They also made the test harder to fluke. The original measured risk with a single choice. The replication used six choices per risk task, added a task about risking losses, and asked whether people wanted to compete.",
+     "claims": [
+      "P06"
+     ],
+     "visual": {
+      "type": "verdict",
+      "left": "Original",
+      "right": "Replication",
+      "rows": [
+       {
+        "text": "Risk choices",
+        "result": "1 → 6",
+        "ok": true,
+        "at": 2.6
+       },
+       {
+        "text": "Risking *losses*",
+        "result": "Added",
+        "ok": true,
+        "at": 5.0
+       },
+       {
+        "text": "Choosing to *compete*",
+        "result": "Added",
+        "ok": true,
+        "at": 7.4
+       }
+      ]
+     }
+    },
+    {
+     "narration": "The result. No effect on testosterone. No effect on cortisol. No effect on risk taking, or on any of their behavioural tasks.",
+     "claims": [
+      "P03",
+      "P01",
+      "P04",
+      "P02",
+      "P05"
+     ],
+     "visual": {
+      "type": "verdict",
+      "left": "2010 · 42 people",
+      "right": "2015 · 200 people",
+      "rows": [
+       {
+        "text": "Testosterone",
+        "result": "No effect",
+        "at": 1.0
+       },
+       {
+        "text": "Cortisol",
+        "result": "No effect",
+        "at": 2.2
+       },
+       {
+        "text": "Risk taking",
+        "result": "No effect",
+        "at": 3.4
+       }
+      ]
+     }
+    },
+    {
+     "narration": "One thing did hold up. People who'd held the expansive pose said they felt a little more powerful. A feeling, but nothing their bodies or choices showed.",
+     "claims": [
+      "P03",
+      "P01",
+      "P04",
+      "P02",
+      "P05"
+     ],
+     "visual": {
+      "type": "verdict",
+      "left": "2010 · 42 people",
+      "right": "2015 · 200 people",
+      "rows": [
+       {
+        "text": "Testosterone",
+        "result": "No effect",
+        "at": 0
+       },
+       {
+        "text": "Cortisol",
+        "result": "No effect",
+        "at": 0
+       },
+       {
+        "text": "Risk taking",
+        "result": "No effect",
+        "at": 0
+       },
+       {
+        "text": "Feeling *powerful*",
+        "result": "Yes",
+        "ok": true,
+        "at": 1.6
+       }
+      ],
+      "note": "A feeling, not a change in hormones or behaviour.",
+      "noteAt": 4.6
+     }
+    },
+    {
+     "narration": "Later, the original study's first author, Dana Carney, posted a statement on her university page. She wrote that she does not believe power pose effects are real.",
+     "claims": [
+      "C01"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The first author's",
+        "*statement*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "“I do not believe",
+        "that power pose effects",
+        "are *real*.”"
+       ],
+       "delays": [
+        0,
+        0.8,
+        1.6
+       ],
+       "color": "violet",
+       "at": "she"
+      }
+     ]
+    },
+    {
+     "narration": "She was unusually frank about why. The sample was tiny. The data were flimsy. And the feelings of power measure had been picked from many questions, after seeing which ones worked.",
+     "claims": [
+      "C02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "“The sample size is *tiny*.”",
+        "“The data are flimsy.”"
+       ],
+       "delays": [
+        0.6,
+        2.0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "The feelings measure:",
+        "picked *after* the results."
+       ],
+       "delays": [
+        0,
+        2.0
+       ],
+       "color": "violet",
+       "at": "and"
+      }
+     ]
+    },
+    {
+     "narration": "She listed more. Participants were run in small batches while the results were checked along the way. The experimenters knew the hypothesis. And people who won a bet in the risk task got a prize, while winning itself is known to raise testosterone.",
+     "claims": [
+      "C03"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Checked *along the way*."
+       ],
+       "delays": [
+        0.4
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Experimenters knew",
+        "the *hypothesis*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "color": "violet",
+       "at": "the"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Winning itself",
+        "raises *testosterone*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "at": "and"
+      }
+     ]
+    },
+    {
+     "narration": "So the body doesn't seem to manufacture confidence on demand. But that leaves the bigger question. Why does confidence matter so much to everyone else?",
+     "claims": [
+      "P03",
+      "C01"
+     ],
+     "shots": [
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "No hormone boost",
+         "color": "dim"
+        }
+       ]
+      },
+      {
+       "type": "question",
+       "text": "Why does confidence matter to *everyone else*?",
+       "at": "but"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What others see",
+   "scenes": [
+    {
+     "narration": "In 2012, Cameron Anderson and colleagues ran six studies on confidence and status. Their question was simple. Do people who overrate themselves get ahead?",
+     "claims": [
+      "A01"
+     ],
+     "computed": {
+      "2012": "publication year (ledger source anderson2012)"
+     },
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "paper",
+       "source_id": "anderson2012",
+       "tag": "Six studies",
+       "rows": [
+        "Do people who *overrate* themselves get ahead?",
+        "Six studies of groups"
+       ],
+       "delays": [
+        2.6,
+        5.6
+       ],
+       "at": "in"
+      }
+     ]
+    },
+    {
+     "narration": "In the first, 76 students tried to place 15 US cities on a blank map. Each rated how well they'd done. Then they worked in pairs.",
+     "claims": [
+      "A02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*15* cities.",
+        "A blank map."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "room",
+       "n": 2,
+       "subject": 0,
+       "answer": "?",
+       "upto": 0,
+       "highlight": false,
+       "label": "Illustration",
+       "caption": "Then they worked in *pairs*.",
+       "at": "then"
+      }
+     ]
+    },
+    {
+     "narration": "Nobody was told their real score. So each partner had very little to go on, except how sure the other person seemed.",
+     "claims": [
+      "A09"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "No real scores.",
+       "Only how *sure* they seemed."
+      ],
+      "delays": [
+       0,
+       2.6
+      ]
+     }
+    },
+    {
+     "narration": "People who overrated their skill were seen by their partners as more competent. And overconfidence predicted that just as strongly as actual ability did.",
+     "claims": [
+      "A02"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Accurate",
+       "color": "dim",
+       "conf": 50,
+       "actual": 50
+      },
+      "right": {
+       "name": "Overconfident",
+       "conf": 90,
+       "actual": 50,
+       "stamp": "+Seen as competent"
+      },
+      "barsAt": 0.6,
+      "stampAt": 4.0
+     }
+    },
+    {
+     "narration": "Across the studies, overconfident people gained more status in their groups. In one, the researchers created overconfidence themselves, with specific false feedback about how well people had done on a task. The effect held.",
+     "claims": [
+      "A01",
+      "A07"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Overconfidence →",
+        "more *status*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Created with",
+        "*false feedback*.",
+        "The effect held."
+       ],
+       "delays": [
+        0,
+        0.8,
+        3.2
+       ],
+       "color": "violet",
+       "at": "in"
+      }
+     ]
+    },
+    {
+     "narration": "It worked the other way, too. In another study, people imagined working at a prestigious company and wanting to climb its ladder. Then they rated their own business skills. Wanting status made them rate themselves higher.",
+     "claims": [
+      "A08",
+      "A01"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Imagine climbing",
+        "a *prestigious* company."
+       ],
+       "delays": [
+        0.6,
+        1.4
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Wanting status →",
+        "rating yourself *higher*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ],
+       "color": "violet",
+       "at": "wanting"
+      }
+     ]
+    },
+    {
+     "narration": "So how did they come across? The team filmed group discussions and coded behaviour. The overconfident spoke more, answered first, and sounded calm and factual.",
+     "claims": [
+      "A03"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Cautious",
+       "color": "dim",
+       "cues": [
+        "waits",
+        "hedges"
+       ]
+      },
+      "right": {
+       "name": "Overconfident",
+       "cues": [
+        "speaks *more*",
+        "answers *first*",
+        "calm, factual tone"
+       ],
+       "at": 4.2
+      }
+     }
+    },
+    {
+     "narration": "What they didn't do was brag. They made no more explicit claims about their ability than anyone else.",
+     "claims": [
+      "A03"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "What they didn't do:",
+       "*brag*."
+      ],
+      "delays": [
+       0,
+       1.4
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "And observers didn't care about those claims anyway. Direct statements like, I'm good at this, didn't shape who seemed competent. The quiet signals did.",
+     "claims": [
+      "A04"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Direct claims:",
+        "*ignored*."
+       ],
+       "delays": [
+        0.4,
+        1.4
+       ],
+       "color": "violet"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Quiet signals:",
+        "*read*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ],
+       "at": "the"
+      }
+     ]
+    },
+    {
+     "narration": "Two more details stand out. The one cue overconfident people didn't show more of was expanded posture. The power pose, again, missing.",
+     "claims": [
+      "A06"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "The one missing cue:"
+       ],
+       "delays": [
+        0
+       ]
+      },
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "Expanded posture: *not* shown more",
+         "color": "dim"
+        }
+       ],
+       "at": "the"
+      }
+     ]
+    },
+    {
+     "narration": "And actual skill didn't predict any of these behaviours. The signals people read as competence came from confidence, not from being good at the task.",
+     "claims": [
+      "A05"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Actual skill:",
+       "predicted *none* of the signals."
+      ],
+      "delays": [
+       0,
+       1.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "When the truth comes out",
+   "scenes": [
+    {
+     "narration": "But those were short meetings between strangers, where nobody learned who was really good. Surely confidence stops paying once the results are on the table?",
+     "claims": [
+      "K03"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "question",
+       "text": "Does confidence stop paying once the *results* are in?",
+       "at": "surely"
+      }
+     ]
+    },
+    {
+     "narration": "Jessica Kennedy, Anderson and Don Moore tested exactly that. In three studies, groups worked together, then learned each member's real performance, then worked together again.",
+     "claims": [
+      "K01"
+     ],
+     "visual": {
+      "type": "timeline",
+      "items": [
+       {
+        "year": "1",
+        "text": "Work together"
+       },
+       {
+        "year": "2",
+        "text": "Real scores revealed"
+       },
+       {
+        "year": "3",
+        "text": "Work together again"
+       }
+      ],
+      "delays": [
+       2.8,
+       5.0,
+       6.6
+      ]
+     },
+     "computed": {
+      "1": "step number",
+      "2": "step number"
+     }
+    },
+    {
+     "narration": "The overconfident were not punished. Their groups still saw them positively, and still gave them status.",
+     "claims": [
+      "K01"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Accurate",
+       "color": "dim",
+       "conf": 50,
+       "actual": 50
+      },
+      "right": {
+       "name": "Overconfident",
+       "conf": 90,
+       "actual": 50,
+       "stamp": "+Not penalised"
+      },
+      "barsAt": 0.4,
+      "stampAt": 1.6
+     }
+    },
+    {
+     "narration": "In one study, the overconfident people on video grossly overestimated themselves. They acted as if they beat almost everyone, while actually scoring below average. Their status held up anyway.",
+     "claims": [
+      "K04"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Accurate",
+       "color": "dim",
+       "conf": 50,
+       "actual": 50
+      },
+      "right": {
+       "name": "Grossly overconfident",
+       "conf": 95,
+       "actual": 40,
+       "stamp": "+Status held"
+      },
+      "barsAt": 1.0,
+      "stampAt": 6.4
+     }
+    },
+    {
+     "narration": "That's an uncomfortable result. In 2019, Elizabeth Tenney and colleagues found where the limit is.",
+     "claims": [
+      "T02"
+     ],
+     "computed": {
+      "2019": "publication year (ledger source tenney2019)"
+     },
+     "visual": {
+      "type": "paper",
+      "source_id": "tenney2019",
+      "tag": "Experiments",
+      "rows": [
+       "Confidence in *words*",
+       "versus confidence in *manner*"
+      ],
+      "delays": [
+       2.0,
+       3.4
+      ]
+     }
+    },
+    {
+     "narration": "In one experiment, 444 people online chose a teammate for an emotion guessing game, with a 50 dollar prize draw at stake. One candidate was confident. One was cautious.",
+     "claims": [
+      "T01"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*444* people.",
+        "Pick a teammate."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "Cautious",
+        "color": "dim",
+        "cues": [
+         "“Not sure, maybe.”"
+        ]
+       },
+       "right": {
+        "name": "Confident",
+        "cues": [
+         "“I've got this.”"
+        ],
+        "at": 2.4
+       },
+       "at": "one"
+      }
+     ]
+    },
+    {
+     "narration": "This work was also run with more care than the original power pose study. The team fixed the sample size before collecting data, and excluded nobody afterwards.",
+     "claims": [
+      "T07"
+     ],
+     "visual": {
+      "type": "verdict",
+      "left": "Before the data",
+      "right": "After",
+      "rows": [
+       {
+        "text": "Sample size *fixed*",
+        "result": "Yes",
+        "ok": true,
+        "at": 3.2
+       },
+       {
+        "text": "People excluded",
+        "result": "None",
+        "ok": true,
+        "at": 5.6
+       }
+      ]
+     }
+    },
+    {
+     "narration": "Some saw the confidence in writing, as a statement. Others saw it on video, in the candidate's manner. Then everyone learned how well the candidates had really done.",
+     "claims": [
+      "T01"
+     ],
+     "shots": [
+      {
+       "type": "duo",
+       "items": [
+        {
+         "head": "In words",
+         "body": "A written statement of confidence.",
+         "icon": "target",
+         "color": "violet",
+         "at": 0.4
+        },
+        {
+         "head": "In manner",
+         "body": "Confidence shown on video.",
+         "icon": "people",
+         "at": 2.4
+        }
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Then: the *real* scores."
+       ],
+       "delays": [
+        0
+       ],
+       "at": "then"
+      }
+     ]
+    },
+    {
+     "narration": "At first, confidence won either way. But after the reveal, people who'd stated their confidence in words were judged worse than the cautious ones. People who'd only shown it nonverbally were still preferred.",
+     "claims": [
+      "T02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "At first:",
+        "confidence *won*."
+       ],
+       "delays": [
+        0,
+        0.8
+       ]
+      },
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "Said it",
+        "says": "I'm great at this.",
+        "color": "violet",
+        "conf": 90,
+        "actual": 50,
+        "stamp": "-Judged worse"
+       },
+       "right": {
+        "name": "Showed it",
+        "cues": [
+         "calm and sure"
+        ],
+        "conf": 90,
+        "actual": 50,
+        "stamp": "+Still preferred"
+       },
+       "barsAt": 0.4,
+       "stampAt": 3.0,
+       "at": "but"
+      }
+     ]
+    },
+    {
+     "narration": "Their explanation is plausible deniability. A calm, sure manner might just be how someone is. A written claim is on the record.",
+     "claims": [
+      "T03",
+      "T04"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "*Plausible deniability.*",
+       "A manner might just be *how someone is*.",
+       "A claim is on the record."
+      ],
+      "delays": [
+       0.3,
+       2.6,
+       4.6
+      ]
+     }
+    },
+    {
+     "narration": "They tested that directly. When overconfident people later denied being overconfident, the denial sounded more believable from those who had only shown their confidence, not stated it.",
+     "claims": [
+      "T06"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Stated it",
+       "says": "I wasn't overconfident.",
+       "color": "violet",
+       "stamp": "-Less believable"
+      },
+      "right": {
+       "name": "Showed it",
+       "says": "I wasn't overconfident.",
+       "stamp": "+More believable"
+      },
+      "stampAt": 4.6
+     }
+    },
+    {
+     "narration": "And nonverbal confidence lost its protection when it was tied to something checkable. In one version, actors played advisors in five second clips, saying things like, We will add product line A.",
+     "claims": [
+      "T03",
+      "T05"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Advisor",
+       "says": "We will add product line A.",
+       "color": "violet"
+      },
+      "right": {
+       "name": "Advisor",
+       "cues": [
+        "confident *manner*"
+       ],
+       "color": "dim",
+       "at": 2.0
+      },
+      "pick": 0,
+      "pickAt": 6.0
+     }
+    },
+    {
+     "narration": "When the decision turned out wrong, that confident delivery counted against them. Confidence attached to a specific claim was judged like a claim.",
+     "claims": [
+      "T03"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Attached to a claim?",
+       "Judged *like* a claim."
+      ],
+      "delays": [
+       0,
+       2.0
+      ],
+      "color": "violet"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Quiet, or just hard to catch?",
+   "scenes": [
+    {
+     "narration": "So is quiet confidence the honest kind? The research doesn't say that.",
+     "claims": [
+      "T04",
+      "A05"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "question",
+       "text": "Is quiet confidence the *honest* kind?",
+       "at": "so"
+      }
+     ]
+    },
+    {
+     "narration": "In these studies, a calm, sure manner was rewarded whether or not it was deserved. Its advantage was that it's hard to pin down, not that it's accurate.",
+     "claims": [
+      "K01",
+      "T04",
+      "A05"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Rewarded, *deserved or not*.",
+       "Hard to pin down,",
+       "not more *accurate*."
+      ],
+      "delays": [
+       0,
+       2.8,
+       3.8
+      ]
+     }
+    },
+    {
+     "narration": "And overconfidence has real costs outside the lab. Research links it to entrepreneurs who risk too much, executives who buy too many companies, and nations that start too many military confrontations.",
+     "claims": [
+      "K02"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Entrepreneurs: *too much risk*.",
+       "Executives: too many acquisitions.",
+       "Nations: too many confrontations."
+      ],
+      "delays": [
+       0.8,
+       3.0,
+       4.8
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "There are limits here too. Most of these were short lab or online tasks, with strangers and actors. Real teams have more history.",
+     "claims": [
+      "K03",
+      "T01",
+      "A02"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Short tasks.",
+       "Strangers and *actors*.",
+       "Real teams have more history."
+      ],
+      "delays": [
+       0.4,
+       1.6,
+       3.4
+      ]
+     }
+    },
+    {
+     "narration": "But one pattern is consistent. A person's manner tells you little about whether they're right. What changed people's judgments was whether the confidence was attached to something that could be checked.",
+     "claims": [
+      "A05",
+      "T03"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Manner:",
+        "says little about *being right*."
+       ],
+       "delays": [
+        0,
+        1.0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "What mattered:",
+        "a claim that can be *checked*."
+       ],
+       "delays": [
+        0,
+        1.2
+       ],
+       "color": "violet",
+       "at": "what"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The answer",
+   "scenes": [
+    {
+     "narration": "So, two people want to work with you. One says, I'm great at this. The other just seems sure.",
+     "claims": [
+      "T01",
+      "A03"
+     ],
+     "shots": [
+      {
+       "type": "title"
+      },
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "Sam",
+        "says": "I'm great at this.",
+        "color": "violet"
+       },
+       "right": {
+        "name": "Alex",
+        "cues": [
+         "answers *first*",
+         "calm and sure"
+        ],
+        "at": 1.6
+       },
+       "at": "two"
+      }
+     ]
+    },
+    {
+     "narration": "Most of us will trust the second one. Not because she's better. Because her confidence is harder to prove wrong. Posing won't give you that. And the research suggests it's worth noticing when it's working on you.",
+     "claims": [
+      "T02",
+      "T04",
+      "A05",
+      "P03"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Not because she's *better*.",
+       "Because she's harder to *prove wrong*."
+      ],
+      "delays": [
+       1.6,
+       3.4
+      ]
+     }
+    },
+    {
+     "seconds": 12,
+     "claims": [
+      "P04",
+      "P05"
+     ],
+     "computed": {
+      "2012": "ledger sources",
+      "2013": "ledger sources",
+      "2019": "ledger sources"
+     },
+     "visual": {
+      "type": "end",
+      "text": "Every claim in this video is sourced in the description.",
+      "sub": "Carney (statement) · Ranehill et al. (2015) · Anderson et al. (2012) · Kennedy et al. (2013) · Tenney et al. (2019)"
+     }
+    }
+   ]
+  }
+ ],
+ "speed": 0.9
+}

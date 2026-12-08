@@ -74,3 +74,35 @@ class ScriptGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StudioRules(unittest.TestCase):
+    """The studio's anti-slop rules (Dec 2026) fail closed."""
+    def _check(self, script):
+        led = json.loads((EP / "ledger.json").read_text())
+        with mock.patch.object(hx, "load", return_value=(script, led)), \
+             mock.patch.object(hx, "episode_dir", return_value=EP):
+            return hx.check("follow-the-crowd", "x.json")[0]
+
+    def base(self):
+        return json.loads((EP / "short.json").read_text())
+
+    def test_template_line_blocks(self):
+        s = self.base()
+        s["chapters"][0]["scenes"][1]["narration"] = "This is the story of a line. " + s["chapters"][0]["scenes"][1]["narration"]
+        self.assertTrue(any("rule 3" in p for p in self._check(s)))
+
+    def test_second_person_lesson_card_blocks(self):
+        s = self.base()
+        s["chapters"][0]["scenes"][3]["shots"][0]["text"] = ["You can resist the crowd."]
+        self.assertTrue(any("second-person" in p for p in self._check(s)))
+
+    def test_short_ending_on_teaser_blocks(self):
+        s = self.base()
+        s["chapters"][0]["scenes"][-1]["narration"] = "Watch the full episode to find out."
+        self.assertTrue(any("rule 6" in p for p in self._check(s)))
+
+    def test_disclosure_never_claims_human_review_before_publishing(self):
+        s = self.base()
+        self.assertNotIn(hx.HUMAN_REVIEWED, hx.disclosure(s))
+        self.assertNotRegex(hx.disclosure(s), r"(?i)claude|anthropic|kokoro|openai")

@@ -52,9 +52,29 @@ DIAGRAMS = {"lines", "room", "pair", "pose"}          # drawings of an experimen
 DATA_SHOTS = {"lines", "room", "pair", "pose", "verdict", "grid", "bars", "stat", "paper", "split", "myth", "timeline", "duo", "words"}
 LICENCES_OK = {"pd", "cc0", "cc-by", "original", "pexels", "pixabay"}
 ADVICE = re.compile(r"\byou should\b|\byou must\b|\btry this\b|\bhere'?s how to\b|\bthe secret\b|\bhack\b", re.I)
-AI_DISCLOSURE = ("Made with AI assistance: the narration is an AI voice and the animations were made in code. Diagrams "
-                 "of experiments are illustrations, not footage of the studies. Every claim was checked against the "
-                 "papers listed above, and the video was reviewed by a human before publishing.")
+HUMAN_REVIEWED = "A person reviewed the video before it was published."
+
+# Studio rule 3 (no template lines): phrases that make videos sound mass-produced. Checked in narration and on screen.
+CLICHES = re.compile(r"this is the story of|did not live to see|didn't live to see|and so can you|and so could you|"
+                     r"little did (?:they|he|she) know|buckle up|let'?s dive in|in this video,? (?:we|i|you)(?:'ll| will| are going to)|smash that|"
+                     r"but here'?s the (?:kicker|thing)|you won'?t believe|changed everything forever|the rest is history",
+                     re.I)
+TEASER = re.compile(r"watch the full|full (?:video|episode)|link in|part (?:two|2)|stay tuned|subscribe|find out (?:more|why|how)|"
+                    r"to be continued|coming soon", re.I)
+
+
+def disclosure(script: dict) -> str:
+    """Studio rule 7: the AI disclosure says what this video actually contains (never a model or vendor name)."""
+    types = {v.get("type") for sc in scenes(script) for v in shots(sc)}
+    parts = ["Made with AI assistance: the narration is an AI voice and the animations were made in code."]
+    if types & {"lines", "room", "pose"}:
+        parts.append("Diagrams of experiments and postures are illustrations, not footage of the studies.")
+    if "pair" in types:
+        parts.append("The people shown are fictional characters, not study participants.")
+    if any(a not in (MUSIC_ASSET,) for a in used_assets(script)):
+        parts.append("Licensed images or clips are credited above and do not show study participants.")
+    parts.append("Every claim was checked against the papers listed above.")
+    return " ".join(parts)
 
 
 # ------------------------------------------------------------------ loading
@@ -234,6 +254,31 @@ def check(slug: str, script_name: str, *, refresh: bool = False) -> tuple[list[s
             if what == "narration" and ADVICE.search(text):
                 problems.append(f"{where}: sounds like advice ({ADVICE.search(text).group(0)!r}); the narrator reports "
                                 "findings, never tells viewers what to do")
+    flat = scenes(script)
+    for i, sc in enumerate(flat):
+        for text in [sc.get("narration", "")] + [t for v in shots(sc) for t in shot_texts(v)]:
+            m = CLICHES.search(plain(text))
+            if m:
+                problems.append(f"scene {i}: template line {m.group(0)!r} (studio rule 3)")
+        for v in shots(sc):
+            if v.get("type") == "words" and any(str(x).lower().startswith(("you ", "your ")) for x in
+                                                (v["text"] if isinstance(v["text"], list) else [v["text"]])):
+                problems.append(f"scene {i}: second-person lesson card {v['text']!r} (studio rule 3)")
+    cold = [sc for sc in flat if sc["chapter"] == 0][:3]
+    if sum(plain(sc.get("narration", "")).count("?") for sc in cold) > 3:
+        problems.append("cold open stacks more than three questions (studio rule 3)")
+    ends = [[sc for sc in flat if sc["chapter"] == c and sc.get("narration")] for c in range(len(script["chapters"]))]
+    ends = [e[-1]["narration"].strip() for e in ends if e]
+    if len(ends) >= 3 and all(e.endswith("?") for e in ends[:-1]):
+        problems.append("every chapter ends on a question (studio rule 3)")
+    if script.get("format") == "short":
+        narrated = [sc for sc in flat if sc.get("narration")]
+        last, before = plain(narrated[-1]["narration"]), plain(narrated[-2]["narration"]) if len(narrated) > 1 else ""
+        if TEASER.search(last) or TEASER.search(before):
+            problems.append("the Short ends on a teaser line (studio rule 6)")
+        if last.strip().endswith("?") and (before.strip().endswith("?") or len(last.split()) > 8):
+            problems.append("the Short must pay off before its closing loop question: the line before it must be an "
+                            "answer and the loop question at most 8 words (studio rule 6)")
     from . import money
     for i, sc in enumerate(scenes(script)):
         for sent in money.unconverted(plain(sc.get("narration", ""))):
@@ -253,6 +298,12 @@ def check(slug: str, script_name: str, *, refresh: bool = False) -> tuple[list[s
                 problems.append(f"asset {aid}: stock needs a human approval")
             if a.get("content_id") != "clear":
                 problems.append(f"asset {aid}: stock needs a clean Content ID check (private upload) first")
+        if a.get("kind") in ("photo", "film"):  # studio rule 5
+            px = a.get("px") or [a.get("width"), a.get("height")]
+            if not all(px) or min(px) < 1080:
+                problems.append(f"asset {aid}: below 1080 px on the short side, not usable full screen")
+            if not a.get("date"):
+                problems.append(f"asset {aid}: no date (give the period date or 'date unknown')")
         if a.get("generated") is None and not archive.local_path(aid, a).exists():
             problems.append(f"asset {aid}: not downloaded (run fetch)")
     return problems, warnings
@@ -609,7 +660,7 @@ def describe(script: dict, led: dict, props: dict, *, short: bool) -> str:
         lines.append(f"• {src['citation']} https://doi.org/{src['doi']}")
     if script.get("corrections_note"):
         lines += ["", script["corrections_note"]]
-    lines += ["", "Music: original, made for this channel.", "", AI_DISCLOSURE]
+    lines += ["", "Music: original, made for this channel.", "", disclosure(script)]
     if script.get("hashtags"):
         lines += ["", " ".join(script["hashtags"])]
     text = "\n".join(lines).strip() + "\n"
@@ -640,7 +691,7 @@ def review_md(script: dict, led: dict, props: dict, problems: list[str], warning
         "rights": all(r["status"] in ("ok", "approved") and r["license_code"] in LICENCES_OK for r in rights),
         "stock": all(r["license_code"] not in ("pexels", "pixabay") or r.get("content_id") == "clear" for r in rights),
         "labels": not any("Illustration" in p for p in problems),
-        "description": "https://doi.org/" in description and "AI assistance" in description,
+        "description": "https://doi.org/" in description and "AI assistance" in description and HUMAN_REVIEWED not in description,
     }
     dur = props["durationInFrames"] / props["fps"]
     lines = [f"# REVIEW: {script['title']} ({'Short' if vertical else 'documentary'})", "",
@@ -735,6 +786,7 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
     q, marks = flags(q)
     warnings += marks
     problems += q
+    (job / "review.json").unlink(missing_ok=True)  # studio rule 1: a re-render needs a fresh review
     _, music_sha = mix(job, script, tl, duration, vertical=vertical)
     comp, size = ("HXShort", (1080, 1920)) if vertical else ("HXLong", (1920, 1080))
     final = job / f"{slug}-{name}.mp4"
@@ -754,7 +806,7 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
     write_json(job / "rights.json", rights)
     write_json(job / "scenes.json", manifest(script, props, rights))
     write_json(job / "metadata.json", {"title": script["youtube_title"], "tags": script.get("tags", []),
-                                       "description_file": "description.txt", "privacy": "private",
+                                       "description_file": "description.txt", "privacy": "private", "disclosure": disclosure(script),
                                        "made_for_kids": False, "synthetic_media": True, "duration": round(duration, 2)})
     (job / "REVIEW.md").write_text(review_md(script, led, props, problems, warnings, desc, final, rights,
                                              vertical=vertical), encoding="utf-8")

@@ -6,6 +6,8 @@ the rendered video's contact sheets plus what Whisper heard, the narration, titl
 
 Findings go into out/<job>/review.json and a "Combined review" section of REVIEW.md. Every high finding is listed as
 blocking until it is fixed and the video re-rendered (upload refuses while REVIEW.md has a blocking line or no review).
+Studio rule 1: a review that crashes counts as failed (no review.json is written), and every re-render deletes the
+old review, so a rewrite is always reviewed again.
 """
 from __future__ import annotations
 

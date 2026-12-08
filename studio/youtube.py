@@ -123,13 +123,25 @@ def upload(video: Path, metadata: dict, yt_cfg: dict, privacy: str = "private",
     return response["id"]
 
 
-def set_visibility(video_id: str, privacy: str = "public", publish_at: str | None = None) -> None:
+def set_visibility(video_id: str, privacy: str = "public", publish_at: str | None = None, synthetic: bool = True) -> None:
     yt = _service()
     current = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
     current["privacyStatus"] = "private" if publish_at else privacy
     if publish_at:
         current["publishAt"] = publish_at
+    # videos.list never returns containsSyntheticMedia: writing the status back without it would silently drop the
+    # AI disclosure. Every status write sets it explicitly (studio fix, Dec 2026).
+    current["containsSyntheticMedia"] = synthetic
     yt.videos().update(part="status", body={"id": video_id, "status": current}).execute()
+
+
+def set_description(video_id: str, description: str) -> None:
+    """Replace only the description (the snippet write needs title and category, which are read back first)."""
+    yt = _service()
+    snip = yt.videos().list(part="snippet", id=video_id).execute()["items"][0]["snippet"]
+    body = {"title": snip["title"], "categoryId": snip["categoryId"], "description": description,
+            "tags": snip.get("tags", []), "defaultLanguage": snip.get("defaultLanguage", "en")}
+    yt.videos().update(part="snippet", body={"id": video_id, "snippet": body}).execute()
 
 
 def set_thumbnail(video_id: str, image: Path) -> bool:

@@ -19,7 +19,8 @@ alignment, rights register, render, review); everything channel-specific lives i
 |---|---|
 | Pipeline (fork of the shared pipeline, adapted) | built: claim ledger, fail-closed rights register, deterministic timeline, scene manifest, Remotion look, combined review, review package |
 | Pilot research ledger "Why Humans Follow the Crowd" | 47 claims; every evidence passage found in the full text of the three papers |
-| Pilot Short (1080x1920, 30 fps) and documentary (1920x1080, 30 fps) | rendered in the session; not uploaded, not committed |
+| Pilot 1 Short (1080x1920, 30 fps) and documentary (1920x1080, 30 fps) | rendered and approved by the owner; not uploaded, not committed |
+| Pilot 2 "The Psychology of Quiet Confidence" | ledger of 31 claims from five sources; Short and documentary scripted with three new scene types (pair, pose, verdict) for a distinct treatment |
 | YouTube channel, OAuth client | not started: the owner creates them; uploads stay private until approved |
 
 ## 2. Channel split and topic register (owner decision, binding)
@@ -157,7 +158,19 @@ set by the owner privately; nothing is bought without the owner's yes. Actual co
 4. YouTube: create the channel and its OAuth client; uploads stay private.
 5. Read access for this session to the private studio repo (topic register, shared rules), or keep relaying.
 
-## 13. Acceptance criteria for the pilot (guide + owner rules for every channel)
+## 13. Studio rules against templated content (owner, December 2026)
+
+| Rule | How this channel meets it |
+|---|---|
+| 1. Checks block, fail closed | `check` blocks rendering and upload; upload refuses without a combined review (`review.json`) or with an open high finding; a crashed review writes nothing and so counts as failed; every re-render deletes the old review, so a rewrite is reviewed again; holds, silence and length are blocking quality rules (Short holds are flags only until 14 Dec 2026, by the owner's rule) |
+| 2. Originality on structure | `studio/originality.py` compares premise (angle), cold-open shape, chapter sequence, ending image, music seed and title shape with the last 10 videos of other episodes, plus 5-gram narration, title and hook checks; repeats block; the history (`history/originality.jsonl`) is committed and merged on every upload |
+| 3. No template lines | scripts are written in the session from the ledger, with no example videos as style models; a cliché list in code blocks lines such as "this is the story of", "did not live to see", "and so can you"; second-person lesson cards, more than three questions in the cold open and chapters that all end on a question are blocked |
+| 4. A sound of its own | registered voice `af_sarah:0.6+bf_emma:0.4`; original music generated in code with a different seed per video (a repeated seed blocks); no whoosh layer; loudness -14 LUFS checked in QC |
+| 5. Pictures fit | everything is drawn in code from the script, so every named thing exists on screen by construction; any photo or clip added later must have a period date or "date unknown" and at least 1080 px on its short side, or `check` blocks it |
+| 6. Shorts end on a payoff | code blocks a Short whose last two lines contain a teaser ("watch the full", "part two", "find out", "subscribe"...), and a closing loop question is allowed only after an answer line and at most 8 words |
+| 7. Disclosure from the content | the description's AI line is built from what the video contains (AI voice, code animation, illustrations, fictional people, licensed media), never names a model or vendor, and "A person reviewed the video before it was published" is added only by `publish`, after every checklist box is ticked; every status write keeps `containsSyntheticMedia` set (the shared bug where scheduling dropped the AI disclosure is fixed here) |
+
+## 14. Acceptance criteria for the pilot (guide + owner rules for every channel)
 
 - [ ] Every material claim has evidence: ledger claims `verified` and `found`; numbers said or shown traced
 - [ ] All external assets cleared (pilot: none; music original, fonts OFL)

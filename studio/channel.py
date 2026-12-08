@@ -150,7 +150,14 @@ def publish(slug: str, script_name: str, at: str | None = None) -> None:
     if left:
         raise SystemExit("Not public: these boxes are not ticked yet:\n  " + "\n  ".join(left))
     youtube.check_channel(cfg()["youtube"]["channel_id"])
-    youtube.set_visibility(vid, "public", publish_at=at)
+    # rule 7: "reviewed by a human" is added only now, when a person has ticked every box
+    desc = (OUT_DIR / job_id / "description.txt").read_text()
+    disc = read_json(OUT_DIR / job_id / "metadata.json")["disclosure"]
+    if hx.HUMAN_REVIEWED not in desc:
+        desc = desc.replace(disc, disc + " " + hx.HUMAN_REVIEWED)
+        youtube.set_description(vid, desc)
+    youtube.set_visibility(vid, "public", publish_at=at,
+                           synthetic=cfg()["youtube"].get("contains_synthetic_media", True))
     print(f"https://youtu.be/{vid} " + (f"scheduled for {at}" if at else "is public"))
 
 

@@ -534,40 +534,57 @@ export const Pair: React.FC<SceneProps> = ({ shot, t }) => {
 
 // ------------------------------------------------------------------ pose: an open or closed posture, drawn with lines
 
-const POSES: Record<string, number[][]> = {
-  // [x1, y1, x2, y2] limbs in a 200x300 box: arms, legs (torso and head are fixed)
-  neutral: [[100, 95, 70, 165], [100, 95, 130, 165], [100, 170, 85, 270], [100, 170, 115, 270]],
-  open: [[100, 95, 40, 40], [100, 95, 160, 40], [100, 170, 55, 270], [100, 170, 145, 270]],
-  closed: [[100, 100, 118, 128], [100, 100, 82, 128], [100, 170, 95, 270], [100, 170, 105, 270]],
+// A jointed figure in a 200x300 box. Each pose is a set of joints; the figure morphs between two poses.
+type J = Record<string, [number, number]>;
+const BASE: J = { head: [100, 50], neck: [100, 80], hip: [100, 170], shL: [84, 90], shR: [116, 90], elL: [78, 130], elR: [122, 130],
+  haL: [76, 168], haR: [124, 168], knL: [92, 222], knR: [108, 222], ftL: [90, 272], ftR: [110, 272] };
+const POSES: Record<string, Partial<J>> = {
+  neutral: {},
+  // the classic "power pose": hands on hips, elbows out, feet apart, chin up
+  hips: { head: [100, 46], shL: [80, 90], shR: [120, 90], elL: [40, 128], elR: [160, 128], haL: [80, 172], haR: [120, 172], knL: [76, 222], knR: [124, 222],
+    ftL: [62, 272], ftR: [138, 272] },
+  open: { elL: [62, 62], elR: [138, 62], haL: [46, 26], haR: [154, 26], knL: [80, 222], knR: [120, 222], ftL: [66, 272], ftR: [134, 272] },
+  // the "low-power" pose: hunched, arms crossed, legs together
+  closed: { head: [100, 64], neck: [100, 92], shL: [86, 100], shR: [114, 100], elL: [72, 132], elR: [128, 132], haL: [124, 116],
+    haR: [76, 116], knL: [97, 222], knR: [103, 222], ftL: [96, 272], ftR: [104, 272] },
+  slump: { head: [100, 66], neck: [100, 94], shL: [88, 102], shR: [112, 102], elL: [86, 140], elR: [114, 140], haL: [96, 168],
+    haR: [104, 168], knL: [96, 222], knR: [104, 222], ftL: [94, 272], ftR: [106, 272] },
 };
+const joints = (name: string): J => ({ ...BASE, ...(POSES[name] ?? {}) }) as J;
 
-const Figure: React.FC<{ pose: string; p: number; color: string; size: number }> = ({ pose, p, color, size }) => {
-  const a = POSES.neutral, b = POSES[pose] ?? POSES.neutral;
-  const L = a.map((seg, i) => seg.map((v, k) => v + (b[i][k] - v) * p));
-  const hunch = pose === "closed" ? 8 * p : 0;
+export const Figure: React.FC<{ pose: string; from?: string; p: number; color: string; size: number }> = ({ pose, from = "neutral", p, color, size }) => {
+  const a = joints(from), b = joints(pose);
+  const P = (k: string): [number, number] => [a[k][0] + (b[k][0] - a[k][0]) * p, a[k][1] + (b[k][1] - a[k][1]) * p];
+  const line = (...ks: string[]) => ks.map((k) => P(k).join(",")).join(" ");
+  const st = { stroke: color, strokeWidth: 13, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  const [hx, hy] = P("head");
   return (
     <svg width={size} height={size * 1.5} viewBox="0 0 200 300">
-      <circle cx={100} cy={55 + hunch} r={24} fill={color} />
-      <line x1={100} y1={85 + hunch} x2={100} y2={170} stroke={color} strokeWidth={16} strokeLinecap="round" />
-      {L.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1 + (i < 2 ? hunch : 0)} x2={x2} y2={y2} stroke={color} strokeWidth={13} strokeLinecap="round" />)}
+      <circle cx={hx} cy={hy} r={24} fill={color} />
+      <polyline points={line("neck", "hip")} {...st} strokeWidth={17} />
+      <polyline points={line("shL", "shR")} {...st} strokeWidth={15} />
+      <polyline points={line("shL", "elL", "haL")} {...st} />
+      <polyline points={line("shR", "elR", "haR")} {...st} />
+      <polyline points={line("hip", "knL", "ftL")} {...st} />
+      <polyline points={line("hip", "knR", "ftR")} {...st} />
     </svg>
   );
 };
 
 export const Pose: React.FC<SceneProps> = ({ shot, t }) => {
   const { v } = useV();
-  const poses: { pose: string; label: string; color?: string }[] = shot.poses;
+  const poses: { pose: string; from?: string; label: string; color?: string; at?: number }[] = shot.poses;
   const size = v ? (poses.length > 1 ? 380 : 520) : (poses.length > 1 ? 360 : 440);
   return (
     <AbsoluteFill style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: v ? 40 : 160,
       paddingBottom: v ? 380 : 40 }}>
       {poses.map((ps, i) => {
-        const d = 0.3 + i * (shot.stagger ?? 0.8);
+        const d = ps.at ?? 0.3 + i * (shot.stagger ?? 0.8);
         const p = interpolate(t, [d, d + 0.9], [0, 1], { ...clamp, easing: ease });
         const col = ps.color === "violet" ? C.violet : ps.color === "dim" ? "#5B6B82" : C.teal;
         return (
-          <div key={i} style={{ textAlign: "center", opacity: fade(t, d - 0.3) }}>
-            <Figure pose={ps.pose} p={p} color={col} size={size} />
+          <div key={i} style={{ textAlign: "center", opacity: ps.from ? fade(t, 0) : fade(t, d - 0.3) }}>
+            <Figure pose={ps.pose} from={ps.from} p={p} color={col} size={size} />
             <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 44 : 44, color: C.white, marginTop: 10 }}><Txt s={ps.label} /></div>
           </div>
         );
@@ -607,8 +624,148 @@ export const Verdict: React.FC<SceneProps> = ({ shot, t }) => {
   );
 };
 
+// ------------------------------------------------------------------ gauges: a measurement before and after (e.g. hormones)
+
+export const Gauge: React.FC<SceneProps> = ({ shot, t }) => {
+  const { v } = useV();
+  const gauges: { label: string; before: number; after: number }[] = shot.gauges;
+  const moveAt: number = shot.moveAt ?? 1.2;
+  const r = v ? 190 : 250;
+  return (
+    <AbsoluteFill style={{ flexDirection: v ? "column" : "row", alignItems: "center", justifyContent: "center", gap: v ? 60 : 140,
+      paddingBottom: v ? 360 : 30 }}>
+      {gauges.map((g, i) => {
+        const d = 0.2 + i * 0.3;
+        const p = interpolate(t, [moveAt, moveAt + 1.4], [0, 1], { ...clamp, easing: ease });
+        const val = g.before + (g.after - g.before) * p;
+        const ang = -120 + 240 * val;  // 0..1 -> -120..120 degrees
+        const stampOn = shot.stamp ? fade(t, shot.stampAt ?? moveAt + 1.8, 0.25) : 0;
+        return (
+          <div key={i} style={{ textAlign: "center", opacity: fade(t, d), position: "relative" }}>
+            <svg width={r * 2} height={r * 1.55} viewBox="-110 -110 220 170">
+              <path d="M -95 55 A 110 110 0 1 1 95 55" fill="none" stroke={C.line} strokeWidth={14} strokeLinecap="round" transform="scale(0.9)" />
+              {Array.from({ length: 9 }).map((_, k) => {
+                const a = (-120 + 30 * k - 90) * Math.PI / 180;
+                return <line key={k} x1={Math.cos(a) * 78} y1={Math.sin(a) * 78} x2={Math.cos(a) * 88} y2={Math.sin(a) * 88} stroke={C.dim} strokeWidth={3} />;
+              })}
+              <line x1={0} y1={0} x2={0} y2={-80} stroke={i % 2 ? C.violet : C.teal} strokeWidth={7} strokeLinecap="round" transform={`rotate(${ang})`} />
+              <circle r={12} fill={C.white} />
+            </svg>
+            <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 52 : 50, color: C.white, marginTop: -6 }}><Txt s={g.label} /></div>
+            {shot.stamp ? (
+              <div style={{ position: "absolute", left: 0, right: 0, top: r * 0.55, display: "flex", justifyContent: "center",
+                opacity: stampOn, transform: `rotate(-8deg) scale(${1.25 - 0.25 * stampOn})` }}>
+                <div style={{ padding: "8px 20px", border: `5px solid ${C.violet}`, borderRadius: 12, fontFamily: F.head, fontWeight: 700,
+                  fontSize: v ? 44 : 40, color: C.violet, background: "rgba(11,18,32,0.88)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{shot.stamp}</div>
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------ meeting: who talks, who answers first, who gets status
+
+export const Meeting: React.FC<SceneProps> = ({ shot, t }) => {
+  const { v, width, height } = useV();
+  const n: number = shot.n ?? 4;
+  const names: string[] = shot.names ?? [];
+  const star: number | undefined = shot.star;
+  const starAt: number = shot.starAt ?? 99;
+  const beats: { who: number; at: number; kind: string; text?: string; len?: number }[] = shot.beats ?? [];
+  const s = v ? Math.min(170, (width - 160) / n * 0.75) : 190;
+  const span = v ? width - 120 : Math.min(width - 360, n * s * 1.7);
+  const x0 = (width - span) / 2 + span / n / 2;
+  const y = v ? height * 0.36 : height * 0.40;
+  const glow = star !== undefined ? fade(t, starAt, 0.5) : 0;
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: (width - span) / 2 - 20, width: span + 40, top: y + s * 1.95, height: 24, borderRadius: 12,
+        background: C.panel, border: `1px solid ${C.line}` }} />
+      {Array.from({ length: n }).map((_, i) => {
+        const x = x0 + i * (span / n);
+        const isStar = star === i;
+        const dim = star !== undefined && !isStar ? 1 - 0.45 * glow : 1;
+        const col = isStar && glow > 0 ? C.teal : i === shot.focus ? C.teal : "#5B6B82";
+        const mine = beats.filter((b) => b.who === i && t >= b.at && t < b.at + (b.len ?? 1.6));
+        return (
+          <React.Fragment key={i}>
+            <div style={{ opacity: dim }}><Person x={x} y={y} s={s} color={col} o={1} ring={isStar ? glow : 0} /></div>
+            {names[i] ? <div style={{ position: "absolute", left: x - 140, width: 280, top: y + s * 2.1 + 24, textAlign: "center",
+              fontFamily: F.ui, fontWeight: 700, fontSize: v ? 32 : 30, color: C.dim, opacity: dim }}>{names[i]}</div> : null}
+            {mine.map((b, k) => {
+              const o = Math.min(fade(t, b.at, 0.2), interpolate(t, [b.at + (b.len ?? 1.6) - 0.25, b.at + (b.len ?? 1.6)], [1, 0], clamp));
+              const sc = 0.7 + 0.3 * fade(t, b.at, 0.2);
+              const label = b.kind === "first" ? "1st" : b.kind === "talk" ? "" : (b.text ?? "");
+              return (
+                <div key={k} style={{ position: "absolute", left: x - s, width: s * 2, top: y - s * 0.95, display: "flex", justifyContent: "center",
+                  opacity: o, transform: `scale(${sc})` }}>
+                  <div style={{ minWidth: s * 0.9, padding: "10px 18px", borderRadius: 18, background: b.kind === "claim" ? C.violet : C.panel,
+                    border: `2px solid ${b.kind === "claim" ? C.violet : C.teal}`, fontFamily: F.head, fontWeight: 700, fontSize: v ? 34 : 34,
+                    color: b.kind === "claim" ? C.bg : C.white, textAlign: "center", display: "flex", gap: 8, justifyContent: "center", alignItems: "center" }}>
+                    {b.kind === "talk" ? [0, 1, 2].map((w) => (
+                      <div key={w} style={{ width: 10, borderRadius: 5, background: C.teal,
+                        height: 14 + 18 * Math.abs(Math.sin((t - b.at) * 9 + w * 1.3)) }} />
+                    )) : label}
+                  </div>
+                </div>
+              );
+            })}
+            {isStar ? (
+              <div style={{ position: "absolute", left: x - 60, width: 120, top: y - s * 1.75, textAlign: "center", fontSize: s * 0.6,
+                color: C.teal, opacity: glow, transform: `translateY(${(1 - glow) * 20}px)`, fontFamily: F.head, fontWeight: 700 }}>
+                <svg width={s * 0.7} height={s * 0.7} viewBox="0 0 24 24"><path fill={C.teal} d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" /></svg>
+              </div>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+      {shot.caption ? <div style={{ position: "absolute", left: 60, right: 60, top: y + s * 2.1 + (v ? 100 : 90), textAlign: "center",
+        fontFamily: F.ui, fontWeight: 500, fontSize: v ? 40 : 36, color: C.dim, opacity: fade(t, shot.captionAt ?? 0.4) }}><Txt s={shot.caption} color={C.dim} /></div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------ scoreboard: claimed confidence, then the real score
+
+export const Scoreboard: React.FC<SceneProps> = ({ shot, t }) => {
+  const { v } = useV();
+  const rows: { name: string; conf: number; actual: number; color?: string; stamp?: string }[] = shot.rows;
+  const revealAt: number = shot.revealAt ?? 2.0;
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", padding: v ? "0 60px 380px" : "0 260px" }}>
+      <div style={{ display: "flex", gap: 30, marginBottom: 20, fontFamily: F.ui, fontWeight: 700, fontSize: v ? 28 : 26, letterSpacing: "0.12em",
+        textTransform: "uppercase", opacity: fade(t, 0) }}>
+        <span style={{ color: C.violet }}>■ How good they said they were</span>
+        <span style={{ color: C.teal, opacity: fade(t, revealAt) }}>■ Real score</span>
+      </div>
+      {rows.map((r, i) => {
+        const d = 0.2 + i * 0.3;
+        const pc = interpolate(t, [d, d + 0.8], [0, 1], { ...clamp, easing: ease });
+        const pa = interpolate(t, [revealAt + i * 0.25, revealAt + i * 0.25 + 0.9], [0, 1], { ...clamp, easing: ease });
+        const st = r.stamp ? fade(t, (shot.stampAt ?? revealAt + 1.4) + i * 0.3, 0.25) : 0;
+        return (
+          <div key={i} style={{ position: "relative", marginTop: v ? 30 : 26, opacity: fade(t, d) }}>
+            <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 44 : 44, color: C.white }}>{r.name}</div>
+            <div style={{ height: 30, marginTop: 8, borderRadius: 10, background: C.panel }}>
+              <div style={{ height: 30, width: `${r.conf * pc}%`, borderRadius: 10, background: C.violet }} /></div>
+            <div style={{ height: 30, marginTop: 8, borderRadius: 10, background: C.panel }}>
+              <div style={{ height: 30, width: `${r.actual * pa}%`, borderRadius: 10, background: C.teal }} /></div>
+            {r.stamp ? <div style={{ position: "absolute", right: 0, top: -6, opacity: st, transform: `rotate(-6deg) scale(${1.2 - 0.2 * st})`,
+              padding: "6px 16px", border: `4px solid ${r.stamp.startsWith("-") ? C.violet : C.teal}`, borderRadius: 10, fontFamily: F.head, fontWeight: 700,
+              fontSize: v ? 34 : 32, color: r.stamp.startsWith("-") ? C.violet : C.teal, background: "rgba(11,18,32,0.88)", textTransform: "uppercase" }}>
+              {r.stamp.replace(/^[-+]/, "")}</div> : null}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
   lines: Lines, room: Room, grid: Grid, bars: Bars, stat: Stat, paper: Paper, split: Split, duo: Duo, myth: Myth,
-  timeline: Timeline, words: Words, question: Question, title: Title, end: End, pair: Pair, pose: Pose, verdict: Verdict,
+  timeline: Timeline, words: Words, question: Question, title: Title, end: End, pair: Pair, pose: Pose, verdict: Verdict, gauge: Gauge, meeting: Meeting, scoreboard: Scoreboard,
 };
 export const TEXT_CARDS = new Set(["words", "question", "title", "end", "myth", "paper", "split", "duo", "stat"]);

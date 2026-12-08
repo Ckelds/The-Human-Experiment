@@ -76,7 +76,9 @@
        "label": "Illustration",
        "poses": [
         {
-         "pose": "open",
+         "pose": "hips",
+         "from": "slump",
+         "at": 0.6,
          "label": "The *power pose*"
         }
        ],
@@ -148,7 +150,7 @@
        "label": "Illustration",
        "poses": [
         {
-         "pose": "open",
+         "pose": "hips",
          "label": "High power"
         },
         {
@@ -171,37 +173,56 @@
       "P05"
      ],
      "no_claim_part": "'best known' is framing, not a measured claim",
-     "visual": {
-      "type": "verdict",
-      "left": "2010 · 42 people",
-      "right": "Reported",
-      "rows": [
-       {
-        "text": "Testosterone",
-        "result": "Changed",
-        "ok": true,
-        "at": 1.0
-       },
-       {
-        "text": "Cortisol",
-        "result": "Changed",
-        "ok": true,
-        "at": 1.6
-       },
-       {
-        "text": "Risk taking",
-        "result": "Changed",
-        "ok": true,
-        "at": 2.8
-       },
-       {
-        "text": "Feeling *powerful*",
-        "result": "Changed",
-        "ok": true,
-        "at": 4.0
-       }
-      ]
-     }
+     "shots": [
+      {
+       "type": "gauge",
+       "gauges": [
+        {
+         "label": "Testosterone",
+         "before": 0.4,
+         "after": 0.68
+        },
+        {
+         "label": "Cortisol",
+         "before": 0.62,
+         "after": 0.38
+        }
+       ],
+       "moveAt": 1.6
+      },
+      {
+       "type": "verdict",
+       "left": "2010 · 42 people",
+       "right": "Reported",
+       "rows": [
+        {
+         "text": "Testosterone",
+         "result": "Changed",
+         "ok": true,
+         "at": 1.0
+        },
+        {
+         "text": "Cortisol",
+         "result": "Changed",
+         "ok": true,
+         "at": 1.6
+        },
+        {
+         "text": "Risk taking",
+         "result": "Changed",
+         "ok": true,
+         "at": 2.8
+        },
+        {
+         "text": "Feeling *powerful*",
+         "result": "Changed",
+         "ok": true,
+         "at": 4.0
+        }
+       ],
+       "at": "financial"
+      }
+     ]
     },
     {
      "narration": "Then, in 2015, a team led by Eva Ranehill tested it again. They used 200 people, nearly five times as many. The experimenter didn't know who held which pose, and people held each pose for three minutes instead of one.",
@@ -308,28 +329,44 @@
       "P02",
       "P05"
      ],
-     "visual": {
-      "type": "verdict",
-      "left": "2010 · 42 people",
-      "right": "2015 · 200 people",
-      "rows": [
-       {
-        "text": "Testosterone",
-        "result": "No effect",
-        "at": 1.0
-       },
-       {
-        "text": "Cortisol",
-        "result": "No effect",
-        "at": 2.2
-       },
-       {
-        "text": "Risk taking",
-        "result": "No effect",
-        "at": 3.4
-       }
-      ]
-     }
+     "shots": [
+      {
+       "type": "gauge",
+       "gauges": [
+        {
+         "label": "Testosterone",
+         "before": 0.5,
+         "after": 0.51
+        },
+        {
+         "label": "Cortisol",
+         "before": 0.55,
+         "after": 0.54
+        }
+       ],
+       "moveAt": 1.0,
+       "stamp": "No change",
+       "stampAt": 3.4
+      },
+      {
+       "type": "verdict",
+       "left": "2010 · 42 people",
+       "right": "2015 · 200 people",
+       "rows": [
+        {
+         "text": "Risk taking",
+         "result": "No effect",
+         "at": 0.8
+        },
+        {
+         "text": "Other behaviour tasks",
+         "result": "No effect",
+         "at": 2.0
+        }
+       ],
+       "at": "risk"
+      }
+     ]
     },
     {
      "narration": "One thing did hold up. People who'd held the expansive pose said they felt a little more powerful. A feeling, but nothing their bodies or choices showed.",
@@ -466,15 +503,15 @@
        "at": "the"
       },
       {
-       "type": "words",
-       "text": [
-        "Winning itself",
-        "raises *testosterone*."
+       "type": "gauge",
+       "gauges": [
+        {
+         "label": "Testosterone after a *win*",
+         "before": 0.4,
+         "after": 0.66
+        }
        ],
-       "delays": [
-        0,
-        0.8
-       ],
+       "moveAt": 1.4,
        "at": "and"
       }
      ]
@@ -491,7 +528,7 @@
        "label": "Illustration",
        "poses": [
         {
-         "pose": "open",
+         "pose": "hips",
          "label": "No hormone boost",
          "color": "dim"
         }
@@ -572,17 +609,42 @@
      "claims": [
       "A09"
      ],
-     "visual": {
-      "type": "words",
-      "text": [
-       "No real scores.",
-       "Only how *sure* they seemed."
-      ],
-      "delays": [
-       0,
-       2.6
-      ]
-     }
+     "shots": [
+      {
+       "type": "meeting",
+       "label": "Illustration · fictional people",
+       "n": 2,
+       "names": [
+        "Partner",
+        "Partner"
+       ],
+       "beats": [
+        {
+         "who": 0,
+         "at": 0.8,
+         "kind": "answer",
+         "text": "Score: ?",
+         "len": 2.4
+        },
+        {
+         "who": 1,
+         "at": 1.6,
+         "kind": "answer",
+         "text": "Score: ?",
+         "len": 2.4
+        },
+        {
+         "who": 1,
+         "at": 4.4,
+         "kind": "talk",
+         "len": 2.0
+        }
+       ],
+       "focus": 1,
+       "caption": "Only how *sure* they seemed.",
+       "captionAt": 3.6
+      }
+     ]
     },
     {
      "narration": "People who overrated their skill were seen by their partners as more competent. And overconfidence predicted that just as strongly as actual ability did.",
@@ -616,15 +678,28 @@
      ],
      "shots": [
       {
-       "type": "words",
-       "text": [
-        "Overconfidence →",
-        "more *status*."
+       "type": "meeting",
+       "label": "Illustration · fictional people",
+       "n": 4,
+       "names": [
+        "",
+        "Overconfident",
+        "",
+        ""
        ],
-       "delays": [
-        0,
-        1.0
-       ]
+       "focus": 1,
+       "beats": [
+        {
+         "who": 1,
+         "at": 0.4,
+         "kind": "talk",
+         "len": 1.4
+        }
+       ],
+       "star": 1,
+       "starAt": 1.6,
+       "caption": "More *status*.",
+       "captionAt": 2.0
       },
       {
        "type": "words",
@@ -681,27 +756,49 @@
      "claims": [
       "A03"
      ],
-     "visual": {
-      "type": "pair",
-      "label": "Illustration · fictional people",
-      "left": {
-       "name": "Cautious",
-       "color": "dim",
-       "cues": [
-        "waits",
-        "hedges"
-       ]
-      },
-      "right": {
-       "name": "Overconfident",
-       "cues": [
-        "speaks *more*",
-        "answers *first*",
-        "calm, factual tone"
+     "shots": [
+      {
+       "type": "meeting",
+       "label": "Illustration · fictional people",
+       "n": 4,
+       "names": [
+        "",
+        "Overconfident",
+        "",
+        ""
        ],
-       "at": 4.2
+       "focus": 1,
+       "beats": [
+        {
+         "who": 1,
+         "at": 4.8,
+         "kind": "talk",
+         "len": 1.6
+        },
+        {
+         "who": 1,
+         "at": 6.6,
+         "kind": "first",
+         "len": 1.6
+        },
+        {
+         "who": 3,
+         "at": 7.0,
+         "kind": "answer",
+         "text": "Hmm…",
+         "len": 1.4
+        },
+        {
+         "who": 1,
+         "at": 8.4,
+         "kind": "talk",
+         "len": 2.4
+        }
+       ],
+       "caption": "Talks more. Answers *first*. Sounds calm.",
+       "captionAt": 4.8
       }
-     }
+     ]
     },
     {
      "narration": "What they didn't do was brag. They made no more explicit claims about their ability than anyone else.",
@@ -728,16 +825,29 @@
      ],
      "shots": [
       {
-       "type": "words",
-       "text": [
-        "Direct claims:",
-        "*ignored*."
+       "type": "meeting",
+       "label": "Illustration · fictional people",
+       "n": 4,
+       "names": [
+        "",
+        "Overconfident",
+        "",
+        "Bragger"
        ],
-       "delays": [
-        0.4,
-        1.4
+       "focus": 1,
+       "star": 1,
+       "starAt": 0,
+       "beats": [
+        {
+         "who": 3,
+         "at": 2.6,
+         "kind": "claim",
+         "text": "I'm good at this!",
+         "len": 2.8
+        }
        ],
-       "color": "violet"
+       "caption": "The brag changes *nothing*.",
+       "captionAt": 4.0
       },
       {
        "type": "words",
@@ -773,7 +883,7 @@
        "label": "Illustration",
        "poses": [
         {
-         "pose": "open",
+         "pose": "hips",
          "label": "Expanded posture: *not* shown more",
          "color": "dim"
         }
@@ -857,48 +967,60 @@
      "claims": [
       "K01"
      ],
-     "visual": {
-      "type": "pair",
-      "label": "Illustration · fictional people",
-      "left": {
-       "name": "Accurate",
-       "color": "dim",
-       "conf": 50,
-       "actual": 50
-      },
-      "right": {
-       "name": "Overconfident",
-       "conf": 90,
-       "actual": 50,
-       "stamp": "+Not penalised"
-      },
-      "barsAt": 0.4,
-      "stampAt": 1.6
-     }
+     "shots": [
+      {
+       "type": "meeting",
+       "label": "Illustration · fictional people",
+       "n": 4,
+       "names": [
+        "",
+        "Overconfident",
+        "",
+        ""
+       ],
+       "focus": 1,
+       "star": 1,
+       "starAt": 0,
+       "beats": [
+        {
+         "who": 0,
+         "at": 0.6,
+         "kind": "answer",
+         "text": "Real scores: out",
+         "len": 2.4
+        }
+       ],
+       "caption": "Status *kept*.",
+       "captionAt": 2.6
+      }
+     ]
     },
     {
      "narration": "In one study, the overconfident people on video grossly overestimated themselves. They acted as if they beat almost everyone, while actually scoring below average. Their status held up anyway.",
      "claims": [
       "K04"
      ],
-     "visual": {
-      "type": "pair",
-      "label": "Illustration · fictional people",
-      "left": {
-       "name": "Accurate",
-       "color": "dim",
-       "conf": 50,
-       "actual": 50
-      },
-      "right": {
-       "name": "Grossly overconfident",
-       "conf": 95,
-       "actual": 40,
-       "stamp": "+Status held"
-      },
-      "barsAt": 1.0,
-      "stampAt": 6.4
-     }
+     "shots": [
+      {
+       "type": "scoreboard",
+       "label": "Illustration · fictional people",
+       "rows": [
+        {
+         "name": "Accurate",
+         "conf": 50,
+         "actual": 50
+        },
+        {
+         "name": "Grossly overconfident",
+         "conf": 95,
+         "actual": 40,
+         "stamp": "+Status held"
+        }
+       ],
+       "revealAt": 4.4,
+       "stampAt": 7.0
+      }
+     ]
     },
     {
      "narration": "That's an uncomfortable result. In 2019, Elizabeth Tenney and colleagues found where the limit is.",
@@ -1039,27 +1161,24 @@
        ]
       },
       {
-       "type": "pair",
+       "type": "scoreboard",
        "label": "Illustration · fictional people",
-       "left": {
-        "name": "Said it",
-        "says": "I'm great at this.",
-        "color": "violet",
-        "conf": 90,
-        "actual": 50,
-        "stamp": "-Judged worse"
-       },
-       "right": {
-        "name": "Showed it",
-        "cues": [
-         "calm and sure"
-        ],
-        "conf": 90,
-        "actual": 50,
-        "stamp": "+Still preferred"
-       },
-       "barsAt": 0.4,
-       "stampAt": 3.0,
+       "rows": [
+        {
+         "name": "Said it in words",
+         "conf": 90,
+         "actual": 50,
+         "stamp": "-Judged worse"
+        },
+        {
+         "name": "Only looked sure",
+         "conf": 90,
+         "actual": 50,
+         "stamp": "+Still preferred"
+        }
+       ],
+       "revealAt": 0.6,
+       "stampAt": 3.4,
        "at": "but"
       }
      ]
@@ -1070,19 +1189,26 @@
       "T03",
       "T04"
      ],
-     "visual": {
-      "type": "words",
-      "text": [
-       "*Plausible deniability.*",
-       "A manner might just be *how someone is*.",
-       "A claim is on the record."
-      ],
-      "delays": [
-       0.3,
-       2.6,
-       4.6
-      ]
-     }
+     "shots": [
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "A claim",
+        "says": "I'm great at this.",
+        "color": "violet",
+        "stamp": "-On the record"
+       },
+       "right": {
+        "name": "A manner",
+        "cues": [
+         "calm and sure"
+        ],
+        "stamp": "+Deniable"
+       },
+       "stampAt": 3.0
+      }
+     ]
     },
     {
      "narration": "They tested that directly. When overconfident people later denied being overconfident, the denial sounded more believable from those who had only shown their confidence, not stated it.",
@@ -1198,20 +1324,30 @@
      "claims": [
       "K02"
      ],
-     "visual": {
-      "type": "words",
-      "text": [
-       "Entrepreneurs: *too much risk*.",
-       "Executives: too many acquisitions.",
-       "Nations: too many confrontations."
-      ],
-      "delays": [
-       0.8,
-       3.0,
-       4.8
-      ],
-      "color": "violet"
-     }
+     "shots": [
+      {
+       "type": "verdict",
+       "left": "Overconfidence",
+       "right": "Cost",
+       "rows": [
+        {
+         "text": "Entrepreneurs",
+         "result": "Too much risk",
+         "at": 3.0
+        },
+        {
+         "text": "Executives",
+         "result": "Too many deals",
+         "at": 5.0
+        },
+        {
+         "text": "Nations",
+         "result": "Too many conflicts",
+         "at": 7.0
+        }
+       ]
+      }
+     ]
     },
     {
      "narration": "There are limits here too. Most of these were short lab or online tasks, with strangers and actors. Real teams have more history.",

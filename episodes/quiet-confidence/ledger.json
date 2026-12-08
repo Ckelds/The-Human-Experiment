@@ -118,11 +118,12 @@
       "kind": "method",
       "status": "verified",
       "confidence": "high",
-      "claim": "The 2015 replication used 200 participants (98 women, 102 men), an experimenter blind to condition, and had participants hold each pose for 3 minutes instead of 1.",
+      "claim": "The 2015 replication used 200 participants (98 women, 102 men), an experimenter blind to condition, and had participants hold each pose for 3 minutes instead of 1. Participants adopted two body positions, as in the original.",
       "evidence": [
         "Of the final sample of 200, 98 were women and 102 men.",
         "a design in which the experimenter was blind to condi- tion",
-        "whereas participants in Carney et al.'s study held each position for 1 min, we extended this time to 3 min."
+        "whereas participants in Carney et al.'s study held each position for 1 min, we extended this time to 3 min.",
+        "They then adopted two body positions, taken from those in Carney et al."
       ],
       "checked": "found",
       "found_on": [

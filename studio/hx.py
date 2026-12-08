@@ -47,9 +47,9 @@ MUSIC_SOLO = 0.5
 MUSIC_ASSET = "music_original_bed"
 SHORT_HOLD_BLOCKS_FROM = dt.date(2026, 12, 14)  # first week: Short holds over 5 s are flagged, not blocking
 SHOT_TYPES = {"lines", "room", "grid", "bars", "stat", "paper", "split", "duo", "myth", "timeline", "words", "question",
-              "title", "end", "pair", "pose", "verdict"}
-DIAGRAMS = {"lines", "room", "pair", "pose"}          # drawings of an experiment: always tagged "Illustration" on screen
-DATA_SHOTS = {"lines", "room", "pair", "pose", "verdict", "grid", "bars", "stat", "paper", "split", "myth", "timeline", "duo", "words"}
+              "title", "end", "pair", "pose", "verdict", "gauge", "meeting", "scoreboard"}
+DIAGRAMS = {"lines", "room", "pair", "pose", "meeting", "scoreboard"}          # drawings of an experiment: always tagged "Illustration" on screen
+DATA_SHOTS = {"lines", "room", "pair", "pose", "verdict", "gauge", "meeting", "scoreboard", "grid", "bars", "stat", "paper", "split", "myth", "timeline", "duo", "words"}
 LICENCES_OK = {"pd", "cc0", "cc-by", "original", "pexels", "pixabay"}
 ADVICE = re.compile(r"\byou should\b|\byou must\b|\btry this\b|\bhere'?s how to\b|\bthe secret\b|\bhack\b", re.I)
 HUMAN_REVIEWED = "A person reviewed the video before it was published."
@@ -171,7 +171,7 @@ def claim_numbers(c: dict) -> set[int]:
 
 _SKIP_KEYS = {"type", "asset", "at", "color", "icon", "label", "source", "source_id", "move", "fit", "rightAt", "paperAt",
               "groupAt", "truthAt", "delays", "delay", "step", "stagger", "spread", "size", "standard", "options", "correct", "group",
-              "n", "subject", "upto", "max", "decimals", "captions", "highlight", "showQuestion", "pick", "pickAt", "stampAt", "barsAt", "conf", "actual", "noteAt", "ok", "pose"}
+              "n", "subject", "upto", "max", "decimals", "captions", "highlight", "showQuestion", "pick", "pickAt", "stampAt", "barsAt", "conf", "actual", "noteAt", "ok", "pose", "from", "before", "after", "moveAt", "who", "len", "star", "starAt", "focus", "revealAt", "captionAt", "kind"}
 
 
 def shot_texts(v: dict) -> list[str]:
@@ -422,7 +422,7 @@ def _moving_mean(x: np.ndarray, win: int) -> np.ndarray:
     return (c[hi] - c[lo]) / (hi - lo)
 
 
-def mix(job: Path, script: dict, tl: list[dict], duration: float, *, vertical: bool) -> tuple[Path, str]:
+def mix(job: Path, script: dict, tl: list[dict], duration: float, *, vertical: bool, props: dict | None = None) -> tuple[Path, str]:
     """Original code-made music under the voice; returns the mix and the music file's SHA-256 (rights report)."""
     from . import music
     sr = 48000
@@ -443,12 +443,17 @@ def mix(job: Path, script: dict, tl: list[dict], duration: float, *, vertical: b
     gain[end_i:] = 0
     music_path = job / "music.wav"
     sf.write(music_path, (bed * gain)[:end_i], sr)
+    # sound effects on reveals (studio/sfx.py), varied per video by the music seed
+    from . import sfx
+    fx = sfx.track(props, duration, seed) if props else np.zeros(int(duration * sr))
+    sf.write(job / "sfx.wav", fx.astype(np.float32), sr)
     out = job / "mix.wav"
     subprocess.run([
-        "ffmpeg", "-y", "-loglevel", "error", "-i", str(job / "voice.wav"), "-i", str(music_path), "-filter_complex",
+        "ffmpeg", "-y", "-loglevel", "error", "-i", str(job / "voice.wav"), "-i", str(music_path), "-i", str(job / "sfx.wav"),
+        "-filter_complex",
         f"[0:a]aresample={sr},apad=whole_dur={duration:.3f},asplit=2[v][sc];"
         "[1:a][sc]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=450:makeup=1[m];"
-        "[v][m]amix=inputs=2:duration=longest:normalize=0[out]",
+        "[v][m][2:a]amix=inputs=3:duration=longest:normalize=0[out]",
         "-map", "[out]", "-ar", str(sr), "-ac", "2", str(out)], check=True)
     return out, sha
 
@@ -605,7 +610,10 @@ def quality(script: dict, props: dict, *, vertical: bool) -> list[str]:
                   or ty == "pair" and (sh.get("pick") is not None or any((sh.get(k) or {}).get("stamp") for k in ("left", "right")))
                   or ty == "verdict" and 1.5 <= max((r.get("at", 0) for r in sh.get("rows", [])), default=0) < b - a
                   or ty == "pose" and len(sh.get("poses", [])) > 1
-                  or ty == "pair" and max((sh.get(k) or {}).get("at", 0) for k in ("left", "right")) >= 1.5)
+                  or ty == "pair" and max((sh.get(k) or {}).get("at", 0) for k in ("left", "right")) >= 1.5
+                  or ty == "meeting" and max([bt.get("at", 0) for bt in sh.get("beats", [])] + [sh.get("starAt", 0) if sh.get("starAt", 0) < 60 else 0]) >= 1.5
+                  or ty == "scoreboard" and (1.5 <= sh.get("revealAt", 0) or any(r.get("stamp") for r in sh.get("rows", [])))
+                  or ty == "gauge" and (sh.get("moveAt", 0) >= 1.5 or sh.get("stamp")))
         if ty != "end" and b - a > hold * (2 if staged else 1) + 0.25:
             # owner rule: 5 s holds on Shorts are only flagged (REVIEW.md) during the first week, not blocking
             rule = "hold-flag" if vertical and dt.date.today() < SHORT_HOLD_BLOCKS_FROM else "hold"
@@ -787,7 +795,7 @@ def make(slug: str, script_name: str, *, refresh: bool = False, skip_voice: bool
     warnings += marks
     problems += q
     (job / "review.json").unlink(missing_ok=True)  # studio rule 1: a re-render needs a fresh review
-    _, music_sha = mix(job, script, tl, duration, vertical=vertical)
+    _, music_sha = mix(job, script, tl, duration, vertical=vertical, props=props)
     comp, size = ("HXShort", (1080, 1920)) if vertical else ("HXLong", (1920, 1080))
     final = job / f"{slug}-{name}.mp4"
     render(job, props, job_id, comp).replace(final)

@@ -1,0 +1,499 @@
+{
+  "topic": "The Psychology of Quiet Confidence",
+  "question": "Does confidence have to be loud to work, and can you pose your way into it?",
+  "verified_on": "2026-12-08",
+  "verified_by": "Claude (channel session), full text of all five sources read; owner to spot-check",
+  "rules": "As in every episode: each sentence the video says or shows cites claim ids here; evidence passages are found in the cached full text by research-check; texts are never committed.",
+  "sources": {
+    "carney2016": {
+      "citation": "Carney, D. R. (2016). My position on \"Power Poses\". Statement posted on the author's faculty website, University of California, Berkeley, regarding Carney, Cuddy & Yap (2010), Psychological Science, 21(10), 1363-1368.",
+      "short": "Carney (2016)",
+      "authors": "Dana R. Carney",
+      "year": "2016",
+      "title": "My position on \"Power Poses\"",
+      "journal": "statement by the original study's first author",
+      "doi": "10.1177/0956797610383437",
+      "doi_note": "the DOI is that of the 2010 study the statement is about; the statement itself has no DOI",
+      "url": "https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf",
+      "design": "first author's public statement on her own study's methods and her updated view",
+      "sample": "about Carney, Cuddy & Yap (2010): final N = 42",
+      "access": "full text (2-page PDF) read",
+      "fulltext_url": "https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf",
+      "licence": "author's statement: cite and quote briefly",
+      "retrieved": "2026-12-08",
+      "text": "cache/sources/carney2016.json"
+    },
+    "ranehill2015": {
+      "citation": "Ranehill, E., Dreber, A., Johannesson, M., Leiberg, S., Sul, S., & Weber, R. A. (2015). Assessing the robustness of power posing: No effect on hormones and risk tolerance in a large sample of men and women. Psychological Science, 26(5), 653-656.",
+      "short": "Ranehill et al. (2015)",
+      "authors": "Ranehill et al.",
+      "year": "2015",
+      "title": "Assessing the robustness of power posing",
+      "journal": "Psychological Science",
+      "doi": "10.1177/0956797614553946",
+      "url": "https://doi.org/10.1177/0956797614553946",
+      "design": "conceptual replication, experimenter blind to condition, larger sample",
+      "sample": "200 participants (98 women, 102 men)",
+      "access": "full text read (copy hosted by the University of Zurich)",
+      "fulltext_url": "https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf",
+      "licence": "copyright SAGE: cite and paraphrase",
+      "retrieved": "2026-12-08",
+      "text": "cache/sources/ranehill2015.json"
+    },
+    "anderson2012": {
+      "citation": "Anderson, C., Brion, S., Moore, D. A., & Kennedy, J. A. (2012). A status-enhancement account of overconfidence. Journal of Personality and Social Psychology, 103(4), 718-735.",
+      "short": "Anderson et al. (2012)",
+      "authors": "Anderson et al.",
+      "year": "2012",
+      "title": "A status-enhancement account of overconfidence",
+      "journal": "Journal of Personality and Social Psychology",
+      "doi": "10.1037/a0029395",
+      "url": "https://doi.org/10.1037/a0029395",
+      "design": "six studies: lab dyads and groups, a seven-week student group study, video coding of behaviour (lens model), status-motive manipulations",
+      "sample": "Study 1: 76 undergraduates in 38 pairs; other studies vary",
+      "access": "full text read (author manuscript hosted by Vanderbilt University)",
+      "fulltext_url": "https://cdn.vanderbilt.edu/vu-web/owen/files/publications/Anderson%20Brion%20Moore%20Kennedy%202012_JPSP.pdf",
+      "licence": "copyright APA: cite and paraphrase",
+      "retrieved": "2026-12-08",
+      "text": "cache/sources/anderson2012.json"
+    },
+    "kennedy2013": {
+      "citation": "Kennedy, J. A., Anderson, C., & Moore, D. A. (2013). When overconfidence is revealed to others: Testing the status-enhancement theory of overconfidence. Organizational Behavior and Human Decision Processes, 122(2), 266-279.",
+      "short": "Kennedy et al. (2013)",
+      "authors": "Kennedy, Anderson & Moore",
+      "year": "2013",
+      "title": "When overconfidence is revealed to others",
+      "journal": "Organizational Behavior and Human Decision Processes",
+      "doi": "10.1016/j.obhdp.2013.08.005",
+      "url": "https://doi.org/10.1016/j.obhdp.2013.08.005",
+      "design": "three studies; groups learned members' actual performance part-way through",
+      "sample": "three studies (lab groups)",
+      "access": "full text read (author copy hosted by Vanderbilt University)",
+      "fulltext_url": "https://cdn.vanderbilt.edu/vu-web/owen/files/publications/Kennedy%20Anderson%20Moore%202013.pdf",
+      "licence": "copyright Elsevier: cite and paraphrase",
+      "retrieved": "2026-12-08",
+      "text": "cache/sources/kennedy2013.json"
+    },
+    "tenney2019": {
+      "citation": "Tenney, E. R., Meikle, N. L., Hunsaker, D., Moore, D. A., & Anderson, C. (2019). Is overconfidence a social liability? The effect of verbal versus nonverbal expressions of confidence. Journal of Personality and Social Psychology, 116(3), 396-415.",
+      "short": "Tenney et al. (2019)",
+      "authors": "Tenney et al.",
+      "year": "2019",
+      "title": "Is overconfidence a social liability?",
+      "journal": "Journal of Personality and Social Psychology",
+      "doi": "10.1037/pspi0000150",
+      "url": "https://doi.org/10.1037/pspi0000150",
+      "design": "series of experiments (mostly preregistered): confident versus cautious targets, verbal versus nonverbal, evaluated before and after real performance is revealed",
+      "sample": "Experiment 1A: 444 online participants; other experiments vary",
+      "access": "full text read (accepted manuscript, eScholarship)",
+      "fulltext_url": "https://escholarship.org/content/qt3x90t8k0/qt3x90t8k0.pdf",
+      "licence": "copyright APA: cite and paraphrase",
+      "retrieved": "2026-12-08",
+      "text": "cache/sources/tenney2019.json"
+    }
+  },
+  "claims": [
+    {
+      "id": "P01",
+      "source": "ranehill2015",
+      "locator": "p. 1",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The original 2010 study (Carney, Cuddy & Yap) reported that power posing changed testosterone and cortisol, financial risk taking and self-reported feelings of power, in 42 participants.",
+      "evidence": [
+        "Carney et al. found that power posing affected levels of hormones such as testosterone and cortisol, financial risk taking, and self-reported feel- ings of power in a sample of 42 participants"
+      ],
+      "caveat": "We describe the 2010 claims through the replication paper and the first author's statement; the 2010 paper itself was not read.",
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "P02",
+      "source": "ranehill2015",
+      "locator": "pp. 1-2",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The 2015 replication used 200 participants (98 women, 102 men), an experimenter blind to condition, and had participants hold each pose for 3 minutes instead of 1.",
+      "evidence": [
+        "Of the final sample of 200, 98 were women and 102 men.",
+        "a design in which the experimenter was blind to condi- tion",
+        "whereas participants in Carney et al.'s study held each position for 1 min, we extended this time to 3 min."
+      ],
+      "checked": "found",
+      "found_on": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "P03",
+      "source": "ranehill2015",
+      "locator": "p. 1",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "It found no effect of power posing on hormones or on any of three behavioural tasks, but it did find people reported feeling more powerful.",
+      "evidence": [
+        "our results showed a significant effect of power posing on self-reported feelings of power. However, we found no significant effect of power posing on hormonal levels or in any of the three behavioral tasks."
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "C01",
+      "source": "carney2016",
+      "locator": "p. 1",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In 2016 the first author of the 2010 study wrote that she does not believe power pose effects are real.",
+      "evidence": [
+        "I do not believe that \"power pose\" effects are real.",
+        "The evidence against the existence of power poses is undeniable."
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "C02",
+      "source": "carney2016",
+      "locator": "p. 1",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "She described the original sample as tiny (final N = 42) and the data as flimsy, and wrote that the feelings-of-power measure was chosen from many questions after the fact.",
+      "evidence": [
+        "The sample size is tiny.",
+        "The data are flimsy. The effects are small and barely there in many cases.",
+        "The final sample size was N = 42.",
+        "The self-report DV was p-hacked in that many different power questions were asked and those chosen were the ones that \"worked.\""
+      ],
+      "checked": "found",
+      "found_on": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "A01",
+      "source": "anderson2012",
+      "locator": "Abstract",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Across six studies, overconfidence led to higher social status in groups, and the wish for status made people more overconfident.",
+      "evidence": [
+        "We tested this status-enhancing account of overconfidence in six studies.",
+        "Studies 1 through 3 found overconfidence leads to higher social status in both short and longer-term groups",
+        "Studies 5 and 6 measured and experimentally manipulated the desire for status and found that the status motive promotes overconfidence."
+      ],
+      "checked": "found",
+      "found_on": [
+        2
+      ]
+    },
+    {
+      "id": "A02",
+      "source": "anderson2012",
+      "locator": "Study 1, pp. 10-14",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In Study 1, 76 students placed 15 US cities on a blank map; overconfident people were rated by their partners as more competent, about as strongly as actual ability predicted it.",
+      "evidence": [
+        "Participants were 76 undergraduate students at a West Coast university who were divided into 38 dyads.",
+        "Participants were given a list of 15 U.S. cities and asked to indicate the location of each city by placing a dot on the map.",
+        "In fact, overconfidence had as strong a relationship with partner-rated competence as did actual ability"
+      ],
+      "caveat": "Correlations in a short lab task with strangers.",
+      "checked": "found",
+      "found_on": [
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "id": "A03",
+      "source": "anderson2012",
+      "locator": "Study 4, pp. 33-34",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Overconfident people showed quiet signals: they spoke more, used a confident and factual tone, gave more relevant information, seemed calm and relaxed and offered answers first. They did not make explicit statements about their own ability.",
+      "evidence": [
+        "overconfident individuals tended to display most of the behavioral cues utilized by observers to infer competence: They spoke more, used a confident and factual vocal tone, provided more information relevant to the",
+        "problem, exhibited a calm and relaxed demeanor, and offered answers first.",
+        "Overconfident individuals did not make explicit statements about their own abilities, the ease of the task, or their certainty in their answers."
+      ],
+      "checked": "found",
+      "found_on": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "A04",
+      "source": "anderson2012",
+      "locator": "Study 4, p. 33",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Observers did not use people's direct statements about their own ability to judge competence; they relied on indirect signals.",
+      "evidence": [
+        "It is interesting to note that observers did not utilize a target's direct statements of his or her own ability or of the ease of the task.",
+        "observers relied more heavily on indirect signals of confidence, such as more contributions and a confident nonverbal demeanor, than on explicit statements of confidence."
+      ],
+      "checked": "found",
+      "found_on": [
+        35
+      ]
+    },
+    {
+      "id": "A05",
+      "source": "anderson2012",
+      "locator": "Study 4, p. 34",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Actual competence did not predict any of these behaviours.",
+      "evidence": [
+        "none of the cue-display correlations were significant for actual competence."
+      ],
+      "caveat": "One study with coded video; 'not significant' is not proof of no link.",
+      "checked": "found",
+      "found_on": [
+        36
+      ]
+    },
+    {
+      "id": "A06",
+      "source": "anderson2012",
+      "locator": "Study 4 coding, p. 32",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Coders also rated posture (expanded versus constricted); expanded posture was the one cue overconfident people did not show more of.",
+      "evidence": [
+        "showed constricted posture and took up little space or showed expanded posture and took up a lot of space",
+        "The only surprising null cue-display correlation was thus for expanded posture."
+      ],
+      "checked": "found",
+      "found_on": [
+        34,
+        36
+      ]
+    },
+    {
+      "id": "K01",
+      "source": "kennedy2013",
+      "locator": "Abstract; General discussion",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In three studies, groups learned each member's actual performance, yet did not penalise the overconfident members; they still viewed them positively.",
+      "evidence": [
+        "In three studies, we found that group members did not react negatively to individuals revealed as overconfident, and in fact still viewed them positively.",
+        "Even after groups gained clear, objective information about individuals' actual task performance, they did not penalize over- confident individuals with lower status"
+      ],
+      "checked": "found",
+      "found_on": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "K02",
+      "source": "kennedy2013",
+      "locator": "Introduction",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Overconfidence has documented costs: entrepreneurs risk too much, CEOs make too many acquisitions, nations start too many military confrontations.",
+      "evidence": [
+        "falsely believing one is more capable than others leads entre- preneurs to risk too much in new ventures",
+        "CEOs to engage in too many acquisitions of other firms",
+        "nations to initiate too many mili- tary confrontations"
+      ],
+      "caveat": "Costs cited from other research in the introduction.",
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "T01",
+      "source": "tenney2019",
+      "locator": "Experiment 1A, pp. 14-15",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In one experiment, 444 online participants chose a collaborator for an emotion-guessing task, with a $50 drawing at stake, from a confident and a cautious candidate shown in writing or on video.",
+      "evidence": [
+        "Four hundred forty-four participants completed this experiment on Amazon Mechanical Turk (MTurk).",
+        "Participants first completed a practice round consisting of 10 emotion-estimation problems",
+        "Their scores would be averaged with the score of the collaborator, and would determine their chances of winning a $50 drawing."
+      ],
+      "checked": "found",
+      "found_on": [
+        15
+      ]
+    },
+    {
+      "id": "T02",
+      "source": "tenney2019",
+      "locator": "Abstract",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Overconfidence helped at first. Once performance was revealed, people who had claimed confidence in words were judged worse than cautious people, while those who had only shown it nonverbally were still preferred.",
+      "evidence": [
+        "overconfidence was advantageous initially",
+        "After performance was revealed, overconfident targets who had expressed confidence verbally were viewed more negatively than cautious targets; however, overconfident targets who had expressed confidence nonverbally were still viewed more positively than cautious ones."
+      ],
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "T03",
+      "source": "tenney2019",
+      "locator": "Abstract; General Discussion",
+      "kind": "interpretation",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "The authors explain it with plausible deniability; nonverbal overconfidence also backfired when it was clearly tied to a claim that could be checked.",
+      "evidence": [
+        "The one condition wherein nonverbal overconfidence was detrimental was when confidence was clearly tied to a falsifiable claim.",
+        "nonverbal overconfidence reaps reputational benefits because of its plausible deniability"
+      ],
+      "checked": "found",
+      "found_on": [
+        3
+      ]
+    },
+    {
+      "id": "T04",
+      "source": "tenney2019",
+      "locator": "General Discussion",
+      "kind": "interpretation",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "Nonverbal overconfidence is harder to detect with certainty; a loud, assertive voice might simply belong to a generally capable person.",
+      "evidence": [
+        "overconfidence is typically harder to detect with certainty when it is expressed nonverbally",
+        "a loud, assertive voice might be a dispositional cue from a"
+      ],
+      "checked": "found",
+      "found_on": [
+        50
+      ]
+    },
+    {
+      "id": "T05",
+      "source": "tenney2019",
+      "locator": "Experiment 5",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "In another experiment, actors played business advisors in short video clips saying decisions like 'We will add Product line A.'",
+      "evidence": [
+        "All participants watched 5-second video clips of the advisors stating their decisions.",
+        "We will add Product line A. We will add Product line B"
+      ],
+      "checked": "found",
+      "found_on": [
+        43
+      ]
+    },
+    {
+      "id": "P04",
+      "source": "carney2016",
+      "locator": "p. 1",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The original power-pose study is Carney, Cuddy & Yap (2010).",
+      "evidence": [
+        "Regarding: Carney, Cuddy & Yap (2010)."
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    },
+    {
+      "id": "P05",
+      "source": "ranehill2015",
+      "locator": "p. 1",
+      "kind": "context",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "The replication was published online in March 2015.",
+      "evidence": [
+        "Psychological Science OnlineFirst, published on March 25, 2015"
+      ],
+      "checked": "found",
+      "found_on": [
+        1
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "retelling": "Two minutes of power posing raises testosterone and makes you take bolder risks.",
+      "what_the_papers_say": "A 200-person replication found no effect on hormones or behaviour; the first author no longer believes the effects are real. Only self-reported feelings of power moved.",
+      "claims": [
+        "P01",
+        "P02",
+        "P03",
+        "C01"
+      ]
+    },
+    {
+      "retelling": "Confident people get ahead because they brag.",
+      "what_the_papers_say": "In Anderson et al. the overconfident did not make explicit statements about their ability; observers ignored such statements and read quiet signals instead.",
+      "claims": [
+        "A03",
+        "A04"
+      ]
+    },
+    {
+      "retelling": "Overconfidence always gets punished once the truth comes out.",
+      "what_the_papers_say": "Groups did not penalise revealed overconfidence (Kennedy et al.), except when it was stated in words or tied to a checkable claim (Tenney et al.).",
+      "claims": [
+        "K01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "retelling": "Quiet confidence is the honest kind.",
+      "what_the_papers_say": "The studies show nonverbal confidence is harder to catch, not that it is more accurate; actual competence did not predict the confident behaviours.",
+      "claims": [
+        "T04",
+        "A05"
+      ]
+    }
+  ],
+  "not_used": [
+    {
+      "what": "Later analyses suggesting posture may shift feelings of power (e.g., a 2018 p-curve by Cuddy and colleagues)",
+      "why": "Not read in full here; the video only says the 2015 replication found a self-reported effect."
+    },
+    {
+      "what": "Dunning-Kruger effect",
+      "why": "Contested statistical interpretation; not needed for this question and not verified here."
+    }
+  ],
+  "checked_on": "2026-12-08"
+}

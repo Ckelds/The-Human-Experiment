@@ -1,0 +1,551 @@
+{
+ "format": "short",
+ "title": "The Psychology of Quiet Confidence",
+ "youtube_title": "Why quiet confidence wins (and power poses don't)",
+ "angle": "Posing like a superhero doesn't change your hormones, but quiet signals of confidence do change how others judge you, and unlike spoken boasts they are hard to prove wrong.",
+ "description_intro": "Does confidence have to be loud? A famous power-pose study fell apart when it was repeated, while studies of real groups found that people read quiet signals, not boasts. Here is what five papers actually show.",
+ "tags": [
+  "confidence",
+  "power posing",
+  "overconfidence",
+  "social psychology",
+  "body language",
+  "replication"
+ ],
+ "hashtags": [
+  "#psychology",
+  "#confidence",
+  "#shorts"
+ ],
+ "music_seed": 31,
+ "pronounce": {},
+ "names": [
+  "Carney"
+ ],
+ "chapters": [
+  {
+   "title": "",
+   "scenes": [
+    {
+     "narration": "Two people want to be your teammate. One says, I'm great at this. The other just answers first, calm and sure. Who do you trust?",
+     "claims": [
+      "T01",
+      "A03"
+     ],
+     "shots": [
+      {
+       "type": "pair",
+       "label": "Illustration · fictional people",
+       "left": {
+        "name": "Sam",
+        "says": "I'm great at this.",
+        "color": "violet"
+       },
+       "right": {
+        "name": "Alex",
+        "cues": [
+         "answers *first*",
+         "calm and sure"
+        ],
+        "at": 2.6
+       },
+       "source": ""
+      },
+      {
+       "type": "question",
+       "text": "Who do you *trust*?",
+       "at": "who"
+      }
+     ]
+    },
+    {
+     "narration": "There's a famous fix for feeling unsure. Stand like a superhero, arms wide, before the big moment.",
+     "claims": [
+      "P01"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "A famous fix",
+        "for feeling *unsure*:"
+       ],
+       "delays": [
+        0,
+        0.6
+       ]
+      },
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "The *power pose*"
+        }
+       ],
+       "at": "stand"
+      }
+     ]
+    },
+    {
+     "narration": "A 2010 study of 42 people reported that power poses changed hormones and risk taking.",
+     "claims": [
+      "P01",
+      "P04"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "2010:",
+        "*42* people."
+       ],
+       "delays": [
+        0,
+        0.8
+       ]
+      },
+      {
+       "type": "verdict",
+       "left": "2010 · 42 people",
+       "right": "Then retested",
+       "rows": [
+        {
+         "text": "Testosterone",
+         "result": "?",
+         "at": 99
+        },
+        {
+         "text": "Cortisol",
+         "result": "?",
+         "at": 99
+        },
+        {
+         "text": "Risk taking",
+         "result": "?",
+         "at": 99
+        }
+       ],
+       "at": "power"
+      }
+     ]
+    },
+    {
+     "narration": "In 2015, a team tested 200 people, with the experimenter kept blind. No effect on hormones. No effect on risk taking. Only one thing held up. People said they felt more powerful.",
+     "claims": [
+      "P02",
+      "P03",
+      "P05",
+      "P01",
+      "P04"
+     ],
+     "shots": [
+      {
+       "type": "verdict",
+       "left": "2010 · 42 people",
+       "right": "2015 · 200 people",
+       "rows": [
+        {
+         "text": "Testosterone",
+         "result": "No effect",
+         "at": 3.2
+        },
+        {
+         "text": "Cortisol",
+         "result": "No effect",
+         "at": 3.6
+        },
+        {
+         "text": "Risk taking",
+         "result": "No effect",
+         "at": 4.6
+        }
+       ]
+      },
+      {
+       "type": "verdict",
+       "left": "2010 · 42 people",
+       "right": "2015 · 200 people",
+       "rows": [
+        {
+         "text": "Testosterone",
+         "result": "No effect",
+         "at": 0
+        },
+        {
+         "text": "Cortisol",
+         "result": "No effect",
+         "at": 0
+        },
+        {
+         "text": "Risk taking",
+         "result": "No effect",
+         "at": 0
+        },
+        {
+         "text": "Feeling *powerful*",
+         "result": "Yes",
+         "ok": true,
+         "at": 1.8
+        }
+       ],
+       "at": "only"
+      }
+     ]
+    },
+    {
+     "narration": "And the original study's first author later wrote that she does not believe power pose effects are real.",
+     "claims": [
+      "C01"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“I do not believe",
+       "that power pose effects",
+       "are *real*.”"
+      ],
+      "delays": [
+       0.6,
+       1.4,
+       2.2
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "She called the sample tiny and the data flimsy. She also wrote that the feelings of power measure was picked from many questions, after seeing which ones worked.",
+     "claims": [
+      "C02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "“The sample size is *tiny*.”",
+        "“The data are flimsy.”"
+       ],
+       "delays": [
+        0,
+        1.6
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "The feelings measure:",
+        "picked *after* the results."
+       ],
+       "delays": [
+        0,
+        2.4
+       ],
+       "color": "violet",
+       "at": "also"
+      }
+     ]
+    },
+    {
+     "narration": "So you can't pose your way into confidence. But other people do respond to it. Strongly.",
+     "claims": [
+      "P03",
+      "A01"
+     ],
+     "shots": [
+      {
+       "type": "pose",
+       "label": "Illustration",
+       "poses": [
+        {
+         "pose": "open",
+         "label": "No hormone boost",
+         "color": "dim"
+        }
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "But other people",
+        "*respond* to it."
+       ],
+       "delays": [
+        0,
+        0.6
+       ],
+       "at": "but"
+      }
+     ]
+    },
+    {
+     "narration": "In six studies, people who overrated their own ability were seen as more competent, and gained more status in groups.",
+     "claims": [
+      "A01",
+      "A02"
+     ],
+     "shots": [
+      {
+       "type": "paper",
+       "source_id": "anderson2012",
+       "tag": "Six studies",
+       "rows": [
+        "Overconfident people: seen as *more competent*",
+        "And given more status"
+       ],
+       "delays": [
+        0.9,
+        3.0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Seen as *competent*.",
+        "Given *status*."
+       ],
+       "delays": [
+        0,
+        0.9
+       ],
+       "at": "gained"
+      }
+     ]
+    },
+    {
+     "narration": "But they didn't brag. They spoke more, answered first, and sounded calm and factual.",
+     "claims": [
+      "A03"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Bragging",
+       "says": "I'm really good at this.",
+       "color": "dim"
+      },
+      "right": {
+       "name": "Quiet signals",
+       "cues": [
+        "speaks *more*",
+        "answers *first*",
+        "calm, factual tone"
+       ]
+      },
+      "pick": 1,
+      "pickAt": 1.4
+     }
+    },
+    {
+     "narration": "Observers ignored direct claims like, I'm good at this. They read the quiet signals instead.",
+     "claims": [
+      "A04"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Direct claims: *ignored*.",
+       "Quiet signals: read."
+      ],
+      "delays": [
+       0.4,
+       2.4
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "And actual skill? It didn't predict any of those signals.",
+     "claims": [
+      "A05"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Actual skill?",
+       "Didn't predict *any* of them."
+      ],
+      "delays": [
+       0,
+       1.4
+      ]
+     }
+    },
+    {
+     "narration": "Surely that falls apart once people see the real results? In three studies, groups learned everyone's actual performance. They still didn't penalise the overconfident.",
+     "claims": [
+      "K01"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "Surely the truth *catches up*?"
+      },
+      {
+       "type": "words",
+       "text": [
+        "Real scores revealed.",
+        "Overconfident: *not penalised*."
+       ],
+       "delays": [
+        0,
+        1.6
+       ],
+       "color": "violet",
+       "at": "in"
+      }
+     ]
+    },
+    {
+     "narration": "A later set of experiments found where the line is. In one, 444 people picked a teammate, then saw everyone's real score.",
+     "claims": [
+      "T01",
+      "T02"
+     ],
+     "shots": [
+      {
+       "type": "question",
+       "text": "So where is the *line*?"
+      },
+      {
+       "type": "paper",
+       "source_id": "tenney2019",
+       "tag": "Experiments",
+       "rows": [
+        "*444* people pick a teammate",
+        "Then see the real scores"
+       ],
+       "at": "in",
+       "delays": [
+        0.9,
+        3.0
+       ]
+      }
+     ]
+    },
+    {
+     "narration": "People who had claimed confidence in words were now judged worse than cautious people. People who had only looked confident were still preferred.",
+     "claims": [
+      "T02"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Said it",
+       "says": "I'm great at this.",
+       "color": "violet",
+       "conf": 90,
+       "actual": 50,
+       "stamp": "-Judged worse"
+      },
+      "right": {
+       "name": "Showed it",
+       "cues": [
+        "calm and sure"
+       ],
+       "conf": 90,
+       "actual": 50,
+       "stamp": "+Still preferred"
+      },
+      "barsAt": 0.6,
+      "stampAt": 3.0
+     }
+    },
+    {
+     "narration": "The researchers' explanation is plausible deniability. A calm manner can't be proven wrong. A spoken claim can.",
+     "claims": [
+      "T03",
+      "T04"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "*Plausible deniability.*",
+       "A manner can't be proven wrong.",
+       "A claim can."
+      ],
+      "delays": [
+       0.3,
+       2.6,
+       4.2
+      ]
+     }
+    },
+    {
+     "narration": "And overconfidence has real costs elsewhere. Research links it to entrepreneurs who risk too much and executives who buy too many companies.",
+     "claims": [
+      "K02"
+     ],
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "Overconfidence has *costs*:"
+       ],
+       "delays": [
+        0
+       ]
+      },
+      {
+       "type": "words",
+       "text": [
+        "Entrepreneurs risk too much.",
+        "Executives buy too many firms."
+       ],
+       "delays": [
+        0,
+        1.4
+       ],
+       "color": "violet",
+       "at": "entrepreneurs"
+      }
+     ]
+    },
+    {
+     "narration": "So quiet confidence isn't more honest. It's just harder to catch.",
+     "claims": [
+      "T04",
+      "A05"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "Not more *honest*.",
+       "Harder to *catch*."
+      ],
+      "delays": [
+       0,
+       1.8
+      ],
+      "color": "violet"
+     }
+    },
+    {
+     "narration": "So. Who do you trust?",
+     "claims": [
+      "T01"
+     ],
+     "visual": {
+      "type": "pair",
+      "label": "Illustration · fictional people",
+      "left": {
+       "name": "Sam",
+       "says": "I'm great at this.",
+       "color": "violet"
+      },
+      "right": {
+       "name": "Alex",
+       "cues": [
+        "answers *first*",
+        "calm and sure"
+       ]
+      },
+      "source": ""
+     }
+    }
+   ]
+  }
+ ]
+}

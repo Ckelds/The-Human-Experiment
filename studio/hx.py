@@ -47,9 +47,9 @@ MUSIC_SOLO = 0.5
 MUSIC_ASSET = "music_original_bed"
 SHORT_HOLD_BLOCKS_FROM = dt.date(2026, 12, 14)  # first week: Short holds over 5 s are flagged, not blocking
 SHOT_TYPES = {"lines", "room", "grid", "bars", "stat", "paper", "split", "duo", "myth", "timeline", "words", "question",
-              "title", "end"}
-DIAGRAMS = {"lines", "room"}          # drawings of an experiment: always tagged "Illustration" on screen
-DATA_SHOTS = {"lines", "room", "grid", "bars", "stat", "paper", "split", "myth", "timeline", "duo", "words"}
+              "title", "end", "pair", "pose", "verdict"}
+DIAGRAMS = {"lines", "room", "pair", "pose"}          # drawings of an experiment: always tagged "Illustration" on screen
+DATA_SHOTS = {"lines", "room", "pair", "pose", "verdict", "grid", "bars", "stat", "paper", "split", "myth", "timeline", "duo", "words"}
 LICENCES_OK = {"pd", "cc0", "cc-by", "original", "pexels", "pixabay"}
 ADVICE = re.compile(r"\byou should\b|\byou must\b|\btry this\b|\bhere'?s how to\b|\bthe secret\b|\bhack\b", re.I)
 AI_DISCLOSURE = ("Made with AI assistance: the narration is an AI voice and the animations were made in code. Diagrams "
@@ -151,7 +151,7 @@ def claim_numbers(c: dict) -> set[int]:
 
 _SKIP_KEYS = {"type", "asset", "at", "color", "icon", "label", "source", "source_id", "move", "fit", "rightAt", "paperAt",
               "groupAt", "truthAt", "delays", "delay", "step", "stagger", "spread", "size", "standard", "options", "correct", "group",
-              "n", "subject", "upto", "max", "decimals", "captions", "highlight", "showQuestion"}
+              "n", "subject", "upto", "max", "decimals", "captions", "highlight", "showQuestion", "pick", "pickAt", "stampAt", "barsAt", "conf", "actual", "noteAt", "ok", "pose"}
 
 
 def shot_texts(v: dict) -> list[str]:
@@ -549,7 +549,11 @@ def quality(script: dict, props: dict, *, vertical: bool) -> list[str]:
         # a card that reveals something new part-way (staged bars, legend lines, the second half of a split) counts as
         # two pictures: it may stay up to twice as long
         staged = (sh.get("stagger", 0) >= 1 or len(sh.get("delays", [])) > 1 and max(sh["delays"]) >= 1.5
-                  or sh.get("rightAt", 99) < b - a - 1 or ty == "duo")
+                  or sh.get("rightAt", 99) < b - a - 1 or ty == "duo"
+                  or ty == "pair" and (sh.get("pick") is not None or any((sh.get(k) or {}).get("stamp") for k in ("left", "right")))
+                  or ty == "verdict" and 1.5 <= max((r.get("at", 0) for r in sh.get("rows", [])), default=0) < b - a
+                  or ty == "pose" and len(sh.get("poses", [])) > 1
+                  or ty == "pair" and max((sh.get(k) or {}).get("at", 0) for k in ("left", "right")) >= 1.5)
         if ty != "end" and b - a > hold * (2 if staged else 1) + 0.25:
             # owner rule: 5 s holds on Shorts are only flagged (REVIEW.md) during the first week, not blocking
             rule = "hold-flag" if vertical and dt.date.today() < SHORT_HOLD_BLOCKS_FROM else "hold"

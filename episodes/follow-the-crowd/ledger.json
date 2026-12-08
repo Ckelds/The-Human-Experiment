@@ -281,7 +281,8 @@
       "claim": "In the interviews, yielding participants greatly underestimated how often they had gone along: some said once or twice after going along ten or twelve times.",
       "evidence": [
         "Yielding subjects underestimated their errors to a remarkable degree. It was not unusual for them to report that they erred once or twice when they had responded with the majority ten or twelve times.",
-        "\"Two times, to be precise\""
+        "\"Two times, to be precise\"",
+        "\"I think I followed a couple of times ... on a couple of occasions I decided to be a conformist\""
       ],
       "checked": "found",
       "found_on": [
@@ -842,6 +843,39 @@
       ],
       "caveat": "38 participants.",
       "status": "verified",
+      "checked": "found"
+    },
+    {
+      "id": "F12",
+      "source": "franzen2023",
+      "locator": "Results p. 7-8",
+      "kind": "method",
+      "status": "verified",
+      "confidence": "high",
+      "claim": "Eight participants were excluded: four failed an attention check, three recognised the Asch set-up or suspected confederates, one for the gender answer; 202 valid cases remained, and the results did not depend on the exclusions.",
+      "evidence": [
+        "Four subjects failed to comply and ticked an answer",
+        "Three subjects recognized that the experiment was the line task experiment of Asch or expressed the suspicion that some of the other group members were confederates.",
+        "Hence, these exclusions result in 202 valid cases. However, the results presented do not depend on these eight excluded observations."
+      ],
+      "checked": "found",
+      "found_on": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "R13",
+      "source": "capuano2024",
+      "locator": "Introduction (Bond 2005)",
+      "kind": "finding",
+      "status": "verified",
+      "confidence": "medium",
+      "claim": "The most recent meta-analysis cited by the review covers 125 Asch-type conformity studies and finds conformity to be a robust behaviour.",
+      "evidence": [
+        "According to the most recent meta-analysis encompassing 125 Asch-type conformity studies, conformity emerges as a robust behavior"
+      ],
+      "caveat": "Bond (2005), as reported by the review; we did not read it directly.",
       "checked": "found"
     }
   ],

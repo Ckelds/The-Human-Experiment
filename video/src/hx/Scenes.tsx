@@ -197,7 +197,7 @@ export const Bars: React.FC<SceneProps> = ({ shot, t }) => {
         const shown = (it.value * p).toFixed(it.value % 1 ? 1 : 0);
         return (
           <React.Fragment key={i}>
-            <div style={{ position: "absolute", left, top: y, fontFamily: F.ui, fontWeight: 500, fontSize: v ? 36 : 32, color: C.dim,
+            <div style={{ position: "absolute", left, top: y, fontFamily: F.ui, fontWeight: 500, fontSize: v ? 36 : 40, color: C.dim,
               opacity: fade(t, d - 0.2) }}>{it.label}</div>
             <div style={{ position: "absolute", left, top: y + (v ? 58 : 50), width: w, height: v ? 70 : 62, borderRadius: 12, background: col }} />
             <div style={{ position: "absolute", left: left + w + 24, top: y + (v ? 52 : 46), fontFamily: F.head, fontWeight: 700,
@@ -329,8 +329,8 @@ export const Duo: React.FC<SceneProps> = ({ shot, t }) => {
             padding: v ? "40px 46px" : "54px 56px", opacity: fade(t, d), transform: `translateY(${rise(t, d)}px)`,
             display: "flex", flexDirection: "column", gap: 22 }}>
             <Icon kind={it.icon} color={col} size={v ? 96 : 110} />
-            <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 64 : 66, color: C.white, lineHeight: 1.08 }}>{it.head}</div>
-            <div style={{ fontFamily: F.ui, fontWeight: 500, fontSize: v ? 36 : 34, color: C.dim, lineHeight: 1.35 }}><Txt s={it.body} color={C.dim} accent={col} /></div>
+            <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 64 : 80, color: C.white, lineHeight: 1.08 }}>{it.head}</div>
+            <div style={{ fontFamily: F.ui, fontWeight: 500, fontSize: v ? 36 : 42, color: C.dim, lineHeight: 1.35 }}><Txt s={it.body} color={C.dim} accent={col} /></div>
           </div>
         );
       })}
@@ -347,14 +347,14 @@ export const Myth: React.FC<SceneProps> = ({ shot, t }) => {
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: v ? "0 70px 380px" : "0 220px" }}>
       <Kicker text={shot.mythHead ?? "The retelling"} t={t} color={C.dim} />
-      <div style={{ position: "relative", fontFamily: F.head, fontWeight: 500, fontSize: v ? 58 : 58, color: C.dim, marginTop: 16,
+      <div style={{ position: "relative", fontFamily: F.head, fontWeight: 500, fontSize: v ? 58 : 76, color: C.dim, marginTop: 16,
         lineHeight: 1.2, opacity: fade(t, 0.1) * (1 - 0.45 * strike) }}>
         “{shot.myth}”
         <div style={{ position: "absolute", left: 0, top: "50%", height: 5, width: `${strike * 100}%`, background: C.violet, borderRadius: 3 }} />
       </div>
       <div style={{ marginTop: v ? 70 : 60, opacity: fade(t, d2), transform: `translateY(${rise(t, d2)}px)` }}>
         <Kicker text={shot.paperHead ?? "The paper"} t={t} delay={d2} />
-        <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 64 : 66, color: C.white, marginTop: 16, lineHeight: 1.18 }}><Txt s={shot.paper} /></div>
+        <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? 64 : 86, color: C.white, marginTop: 16, lineHeight: 1.18 }}><Txt s={shot.paper} /></div>
       </div>
     </AbsoluteFill>
   );
@@ -417,7 +417,7 @@ export const Words: React.FC<SceneProps> = ({ shot, t }) => {
       {lines.map((l, i) => {
         const d = (shot.delays ?? [])[i] ?? i * 0.9;
         return (
-          <div key={i} style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? (shot.size ?? 92) : (shot.size ?? 92), lineHeight: 1.1,
+          <div key={i} style={{ fontFamily: F.head, fontWeight: 700, fontSize: v ? (shot.size ?? 92) : (shot.size ?? 112), lineHeight: 1.1,
             color: C.white, letterSpacing: "-0.01em", marginTop: i ? 26 : 0, opacity: fade(t, d), transform: `translateY(${rise(t, d)}px)` }}>
             <Txt s={l} accent={shot.color === "violet" ? C.violet : C.teal} />
           </div>

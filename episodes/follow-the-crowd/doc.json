@@ -660,6 +660,24 @@
      ]
     },
     {
+     "narration": "Another said, I think I followed a couple of times. On a couple of occasions, I decided to be a conformist.",
+     "claims": [
+      "A13"
+     ],
+     "visual": {
+      "type": "words",
+      "text": [
+       "“I think I followed",
+       "a *couple* of times.”"
+      ],
+      "delays": [
+       0.4,
+       1.6
+      ],
+      "color": "violet"
+     }
+    },
+    {
      "narration": "Others saw it clearly afterwards. One man told Asch the experience would teach him a lesson, to stand up for what he thought was right. He added that he was a little ashamed of himself.",
      "claims": [
       "A22"
@@ -804,6 +822,37 @@
       "showQuestion": true,
       "caption": "*5* confederates, *1* real participant."
      }
+    },
+    {
+     "narration": "They were careful about who saw through it. Three people who recognised Asch's set up, or suspected the others were actors, were left out of the analysis. So were five more, for other reasons. That left 202. And the results didn't depend on those exclusions.",
+     "claims": [
+      "F12"
+     ],
+     "computed": {
+      "5": "8 excluded minus the 3 who saw through it (F12)",
+      "8": "eight excluded (F12)"
+     },
+     "shots": [
+      {
+       "type": "words",
+       "text": [
+        "*3* people saw through it.",
+        "Left out."
+       ],
+       "delays": [
+        0,
+        2.2
+       ]
+      },
+      {
+       "type": "stat",
+       "value": 202,
+       "suffix": "",
+       "line": "valid participants",
+       "sub": "results unchanged without the exclusions",
+       "at": "that"
+      }
+     ]
     },
     {
      "narration": "The error rate came out at 33%. Close to Asch's original result.",
@@ -1062,6 +1111,19 @@
        "at": "in"
       }
      ]
+    },
+    {
+     "narration": "It also points to the largest summary so far, a meta analysis of 125 Asch style studies. Its verdict was simple. Conformity is a robust behaviour.",
+     "claims": [
+      "R13"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": 125,
+      "suffix": "",
+      "line": "Asch-style studies in one *meta-analysis*",
+      "sub": "verdict: a robust behaviour"
+     }
     },
     {
      "narration": "Its first conclusion: conformity keeps showing up, across many different settings.",

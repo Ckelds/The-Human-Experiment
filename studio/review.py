@@ -53,7 +53,9 @@ def _prompt(job: Path, script: dict) -> str:
         if sc.get("narration"):
             lines.append(f"{hx._ts(ps['start'])} {hx.plain(sc['narration'])}")
     heard = [f"{hx._ts(s['start'])} {s.get('heard', '')}" for s in timings["segments"]]
-    return (f"ANGLE: {script.get('angle', '')}\nTITLE: {meta['title']}\nTAGS: {', '.join(meta.get('tags', []))}\n"
+    led = hx.load(job.name.rsplit("-", 1)[0], f"{job.name.rsplit('-', 1)[1]}.json")[1]
+    sources = "\n".join(f"- {s['citation']} https://doi.org/{s['doi']}" for s in led["sources"].values())
+    return (f"SOURCES (all of them, from the research ledger):\n{sources}\n\nANGLE: {script.get('angle', '')}\nTITLE: {meta['title']}\nTAGS: {', '.join(meta.get('tags', []))}\n"
             f"DESCRIPTION:\n{(job / 'description.txt').read_text()}\n\nNARRATION:\n" + "\n".join(lines) +
             "\n\nWHAT THE VOICE SAID (Whisper):\n" + "\n".join(heard))
 

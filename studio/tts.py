@@ -200,7 +200,7 @@ def speakable(text: str, years: bool = True) -> str:
     if years:  # Whisper writes years as digits, so alignment compares with years=False
         t = _spoken_years(t)
     t = delivery(t)
-    for word, said in {**SAY_AS, **PRONOUNCE}.items():
+    for word, said in {**PRONOUNCE, **SAY_AS}.items():  # the tested shared list wins over a script's own
         t = re.sub(r"(?<!\w)" + re.escape(word) + r"(?!\w)", said, t, flags=re.I)
     # "$3.6 million" / "$3.6M" -> "3.6 million dollars" (the amount first, then "dollars")
     scale = {"k": "thousand", "m": "million", "b": "billion", "bn": "billion", "t": "trillion"}

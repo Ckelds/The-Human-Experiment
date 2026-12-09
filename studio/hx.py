@@ -349,7 +349,7 @@ def name_check(script: dict, segs: list[dict], timings: dict) -> list[str]:
     """Owner rule: names said right. A name (the script's `names` and `pronounce`, the shared SAY_AS list) that
     Whisper heard neither as written nor as its respelling goes into REVIEW.md as "check pronunciation"."""
     from . import tts
-    say = {**tts.SAY_AS, **script.get("pronounce", {})}
+    say = {**script.get("pronounce", {}), **tts.SAY_AS}
     names = set(say) | set(script.get("names", []))
     norm = lambda x: re.sub(r"[^a-z]", "", x.lower())
     out = []
@@ -669,8 +669,10 @@ def describe(script: dict, led: dict, props: dict, *, short: bool) -> str:
     if script.get("corrections_note"):
         lines += ["", script["corrections_note"]]
     lines += ["", "Music: original, made for this channel.", "", disclosure(script)]
-    if script.get("hashtags"):
-        lines += ["", " ".join(script["hashtags"])]
+    if script.get("hashtags"):  # accents stripped (NFKD): YouTube hashtags break on them
+        import unicodedata
+        tags = ["".join(ch for ch in unicodedata.normalize("NFKD", h) if not unicodedata.combining(ch)) for h in script["hashtags"]]
+        lines += ["", " ".join(tags)]
     text = "\n".join(lines).strip() + "\n"
     if len(text) > 5000:
         raise SystemExit(f"Description is {len(text)} characters; YouTube allows 5000.")
